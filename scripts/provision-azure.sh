@@ -127,10 +127,19 @@ if command -v gh >/dev/null 2>&1; then
     --json-auth | gh secret set AZURE_CREDENTIALS
   echo "  AZURE_CREDENTIALS stored"
 else
-  echo "  gh not found - run this yourself:"
-  echo "    az ad sp create-for-rbac --name bikertechie-deploy --role contributor \\"
-  echo "      --scopes /subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP \\"
-  echo "      --json-auth | gh secret set AZURE_CREDENTIALS"
+  # No gh (e.g. Azure Cloud Shell): print the JSON so it can be pasted into the
+  # GitHub web UI at Settings > Secrets and variables > Actions.
+  echo "  gh not found - creating the service principal and printing it below."
+  echo
+  echo "  Copy EVERYTHING between the two markers, including the braces, into a"
+  echo "  new GitHub repository secret named exactly: AZURE_CREDENTIALS"
+  echo "  at https://github.com/bharatydv/Bikertechie-/settings/secrets/actions/new"
+  echo
+  echo "----------------- COPY FROM HERE -----------------"
+  az ad sp create-for-rbac --name bikertechie-deploy --role contributor     --scopes "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP"     --json-auth
+  echo "------------------ TO HERE -----------------------"
+  echo
+  echo "  This is a credential: paste it into GitHub, then clear your screen."
 fi
 
 FQDN="$(az containerapp show --name "$APP" --resource-group "$RESOURCE_GROUP" \
