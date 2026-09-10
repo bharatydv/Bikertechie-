@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { MapPin, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 const openPositions = [
   {
@@ -42,6 +43,13 @@ const fadeInUp = {
 };
 
 export const Careers = () => {
+  useSEO({
+    title: 'Careers at BikerTechie — Join Our Cloud & AI Team',
+    description:
+      'Open roles at BikerTechie: Web Developer, Sales Executive, Video Editor and Online Teacher. Build cloud and AI products with a Google Cloud partner in India.',
+    path: '/careers',
+  });
+
   return (
     <div className="min-h-screen bg-[#030712] pt-20">
 

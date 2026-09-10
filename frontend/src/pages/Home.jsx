@@ -6,8 +6,9 @@ import {
   Server, Database, Globe, Cpu, Sparkles, Play
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import { useSEO } from '@/hooks/useSEO';
 
-const HERO_BG = "https://images.pexels.com/photos/28428585/pexels-photo-28428585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
+const HERO_BG = "/assets/hero-bg.jpg";
 const GCP_BADGE = "/assets/gcp_partner_badge.png";
 
 const services = [
@@ -85,6 +86,13 @@ const staggerContainer = {
 };
 
 export const Home = () => {
+  useSEO({
+    title: 'BikerTechie — Google Cloud & AI Consulting Partner in India',
+    description:
+      'Certified Google Cloud consulting partner delivering AI automation, cloud migration, web development and SEO for businesses across India. Book a free consultation.',
+    path: '/',
+  });
+
   const navigate = useNavigate();
 
   const handleNavClick = (e, path) => {

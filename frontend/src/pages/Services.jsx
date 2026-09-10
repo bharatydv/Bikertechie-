@@ -7,6 +7,7 @@ import {
   ArrowRight, CheckCircle, Layers, GitBranch, Lock, HardDrive,
   Cpu, Users, MessageSquare, PieChart, Lightbulb, Rocket
 } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 
 const aiServices = [
@@ -86,6 +87,13 @@ const staggerContainer = {
 };
 
 export const Services = () => {
+  useSEO({
+    title: 'Services — AI Automation, Cloud, Web Development & SEO | BikerTechie',
+    description:
+      'AI chatbots and agents, GCP cloud architecture and migration, DevOps and Kubernetes, custom web and SaaS builds, performance marketing and technical SEO.',
+    path: '/services',
+  });
+
   const navigate = useNavigate();
 
   const handleNavClick = (e, path) => {

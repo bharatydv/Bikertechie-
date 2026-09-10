@@ -16,9 +16,12 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="BikerTechie – AI Automation & Web Development India" />
         <meta name="twitter:description" content="AI Chatbots, Automation, Web Dev, IT Certificates & Training. Expert tech solutions for your business. Based in India." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
+        <link rel="icon" href="/logo.png" />
+        <!-- Self-hosted fonts: no external request, works with no internet. -->
+        <link rel="preload" href="/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/outfit-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/outfit-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/fonts/fonts.css" />
         <title>BikerTechie – AI Automation & Web Development India</title>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
     </head>
@@ -87,14 +90,50 @@
                     }),
                     (e.__SV = 1));
             })(document, window.posthog || []);
-            posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only",
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
+            // PostHog is NOT initialised on load. Calling init() is what loads
+            // array.js, POSTs to /flags and writes the ph_* cookie, so doing it
+            // before consent would place a non-essential cookie without
+            // permission. src/components/CookieConsent.jsx calls this after the
+            // visitor accepts; returning visitors who already accepted are
+            // initialised immediately below.
+            window.__phConsentKey = "bt_analytics_consent";
+            window.__initPostHog = function () {
+                if (window.__phInited) return;
+                window.__phInited = true;
+                posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
+                    api_host: "https://us.i.posthog.com",
+                    person_profiles: "identified_only",
+                    session_recording: {
+                        // The contact form collects name, email and phone. Mask
+                        // every input so PII never reaches a session replay.
+                        maskAllInputs: true,
+                        maskInputOptions: {
+                            password: true,
+                            email: true,
+                            tel: true,
+                            text: true,
+                            textarea: true,
+                            number: true,
+                            search: true,
+                            url: true,
+                        },
+                        // The contact page embeds a Google Map; recording it adds
+                        // no insight and widens the data we hold.
+                        recordCrossOriginIframes: false,
+                        capturePerformance: false,
+                    },
+                });
+            };
+            try {
+                if (
+                    window.localStorage.getItem(window.__phConsentKey) ===
+                    "granted"
+                ) {
+                    window.__initPostHog();
+                }
+            } catch (e) {
+                /* storage blocked — stay uninitialised until consent */
+            }
         </script>
     </body>
 </html>

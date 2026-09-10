@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Calendar, User, Clock, ArrowRight, X, Mail, BookOpen } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 const BLOG_POSTS = [
   {
@@ -69,6 +70,13 @@ This matches the sort and filter hierarchy and allows indexes to resolve queries
 ];
 
 export const Blog = () => {
+  useSEO({
+    title: 'Engineering Blog — Cloud Run, AI Agents & MongoDB | BikerTechie',
+    description:
+      'Practical engineering writing on scaling FastAPI on Google Cloud Run, designing custom LLM agents, and MongoDB index optimisation for high-throughput queries.',
+    path: '/blog',
+  });
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [readPostId, setReadPostId] = useState(null);

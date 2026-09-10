@@ -5,8 +5,9 @@ import {
   ArrowRight, CheckCircle, Sparkles, Rocket, Eye, Heart, Linkedin
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import { useSEO } from '@/hooks/useSEO';
 
-const TEAM_IMAGE = "https://images.pexels.com/photos/7647938/pexels-photo-7647938.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
+const TEAM_IMAGE = "/assets/team.jpg";
 const GCP_BADGE = "/assets/gcp_partner_badge.png";
 
 const founders = [
@@ -72,6 +73,13 @@ const staggerContainer = {
 };
 
 export const About = () => {
+  useSEO({
+    title: 'About BikerTechie — Our Cloud & AI Consulting Team',
+    description:
+      'Meet the team behind BikerTechie. A Google Cloud partner based in Siddharth Nagar, UP, helping businesses scale with cloud architecture, AI and digital growth.',
+    path: '/about',
+  });
+
   const navigate = useNavigate();
 
   const handleNavClick = (e, path) => {

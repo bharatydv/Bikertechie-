@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Server, Database, Globe, HelpCircle, HardDrive, Cpu, Terminal, ArrowRight, Download, RefreshCw, Layers } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 const NODE_TYPES = {
   client: { name: 'Web Client', icon: Globe, desc: 'React Frontend served via Cloud Storage CDN.', cost: 5 },
@@ -52,6 +53,13 @@ resource "google_cloud_run_service" "ai_worker" {
 };
 
 export const Playground = () => {
+  useSEO({
+    title: 'Cloud Architecture Sandbox — Design Your GCP Stack | BikerTechie',
+    description:
+      'Interactive sandbox for sketching a Google Cloud architecture with Cloud Run, MongoDB Atlas, Pub/Sub, Cloud Storage and API Gateway. Free, no sign-up needed.',
+    path: '/playground',
+  });
+
   const [selectedTemplate, setSelectedTemplate] = useState('web');
   const [activeNodes, setActiveNodes] = useState(TEMPLATES.web.nodes);
   const [hoveredNode, setHoveredNode] = useState(null);

@@ -1,0 +1,44 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Dependencies (reinstalled inside the image)
+node_modules
+frontend/node_modules
+**/node_modules
+
+# Local Python environments
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+
+# Build output (rebuilt inside the image)
+frontend/build
+build
+dist
+
+# Secrets and credentials - must never land in the image
+.env
+.env.*
+**/.env
+**/.env.*
+*.key
+*.pem
+gcp-key.json
+credentials.json
+*token.json*
+
+# Local-only noise
+.vscode
+.idea
+.cache
+frontend/.cache
+coverage
+test_reports
+tests
+backend_test.py
+memory
+*.md

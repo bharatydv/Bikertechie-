@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail, Clock, Linkedin, Instagram, MessageSquare, Send, MapPin, Loader2, AlertCircle
 } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
+import { useOnline } from '@/hooks/useOnline';
 
 // ─── Confetti Canvas ──────────────────────────────────────────────────────────
 const ConfettiCanvas = ({ active }) => {
@@ -392,6 +394,16 @@ const socialLinks = [
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export const Contact = () => {
+  useSEO({
+    title: 'Contact BikerTechie — Free Cloud & AI Consultation',
+    description:
+      'Talk to our team about AI automation, cloud migration, web development or SEO. Based in Siddharth Nagar, UP 272207. Call +91 8195898448 or send us a message.',
+    path: '/contact',
+  });
+
+  const isOnline = useOnline();
+  const [showMap, setShowMap] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#030712] pt-24">
 
@@ -447,12 +459,39 @@ export const Contact = () => {
               ))}
             </div>
 
-            <iframe
-              src="https://maps.google.com/maps?q=Siddharth+Nagar+UP+272207&output=embed"
-              className="w-full h-40 rounded-xl border border-white/10 mb-6"
-              loading="lazy"
-              title="Office Location"
-            />
+            {/* Click-to-load. The Google Maps embed is the only third-party
+                request left on this page, so it is not fired on page load:
+                that keeps the site fully renderable with no internet, and means
+                Google only receives a visitor's IP if they ask for the map.
+                navigator.onLine alone is not enough here — a machine on a LAN
+                with no internet still reports itself as online. */}
+            {showMap ? (
+              <iframe
+                src="https://maps.google.com/maps?q=Siddharth+Nagar+UP+272207&output=embed"
+                className="w-full h-40 rounded-xl border border-white/10 mb-6"
+                loading="lazy"
+                title="Office Location"
+              />
+            ) : (
+              <div className="w-full h-40 rounded-xl border border-white/10 mb-6 bg-slate-950/50 flex flex-col items-center justify-center text-center px-4">
+                <MapPin size={22} className="text-violet-400 mb-2" />
+                <p className="text-sm text-slate-200 font-semibold">
+                  Pandey Bhawan, Siddharth Nagar
+                </p>
+                <p className="text-xs text-slate-400 mb-3">Uttar Pradesh 272207, India</p>
+                {isOnline ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowMap(true)}
+                    className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300 transition-all"
+                  >
+                    Show interactive map
+                  </button>
+                ) : (
+                  <p className="text-[10px] text-slate-500">Map unavailable offline</p>
+                )}
+              </div>
+            )}
 
             <h3 className="text-white mb-4">Connect With Us</h3>
             <div className="flex gap-3">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
 import { ShieldCheck, Zap, TrendingDown, ArrowUpRight, Cpu, Layers } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 const CASE_STUDIES_DATA = [
   {
@@ -45,6 +46,13 @@ const CASE_STUDIES_DATA = [
 ];
 
 export const CaseStudies = () => {
+  useSEO({
+    title: 'Case Studies — Enterprise Cloud & AI Projects | BikerTechie',
+    description:
+      'How we migrated an enterprise SaaS platform to Google Cloud and built an autonomous AI support agent — with the architecture and measured results behind each.',
+    path: '/case-studies',
+  });
+
   const [activeCaseId, setActiveCaseId] = useState('gcp-migration');
   const activeCase = CASE_STUDIES_DATA.find(c => c.id === activeCaseId);
 

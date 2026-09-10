@@ -8,6 +8,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { WhatsAppButton } from "./components/WhatsAppButton";
+import { CookieConsent } from "./components/CookieConsent";
 
 // Pages
 import Home from "./pages/Home";
@@ -21,6 +22,7 @@ import CaseStudies from "./pages/CaseStudies";
 import ClientPortal from "./pages/ClientPortal";
 import Auditor from "./pages/Auditor";
 import Blog from "./pages/Blog";
+import Privacy from "./pages/Privacy";
 
 // Assistant widget
 // import AIAssistantWidget from "./components/AIAssistantWidget";
@@ -54,6 +56,7 @@ const AnimatedRoutes = () => {
         <Route path="/portal" element={<ClientPortal />} />
         <Route path="/audit" element={<Auditor />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/privacy" element={<Privacy />} />
       </Routes>
     </AnimatePresence>
   );
@@ -70,6 +73,7 @@ function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <CookieConsent />
         {/* <AIAssistantWidget /> */}
       </BrowserRouter>
       <Toaster 

@@ -1,14 +1,15 @@
 # ==========================================
 # Stage 1: Build the React frontend
 # ==========================================
-FROM node:18-alpine AS frontend-builder
+# node 20+ is required: react-router-dom@7 declares engines.node >=20.0.0
+FROM node:20-alpine AS frontend-builder
 WORKDIR /app/frontend
 
 # Copy dependencies list
 COPY frontend/package.json frontend/yarn.lock ./
 
 # Install dependencies using Yarn
-RUN yarn install
+RUN yarn install --frozen-lockfile --network-timeout 600000
 
 # Copy frontend source code
 COPY frontend/ ./
@@ -20,6 +21,9 @@ RUN yarn build
 # Stage 2: Create the production container
 # ==========================================
 FROM python:3.11-slim AS production
+
+# Links the published image to the GitHub repo (and inherits its visibility on ghcr.io)
+LABEL org.opencontainers.image.source="https://github.com/bharatydv/Bikertechie-"
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import { Activity, Clock, ShieldCheck, User, LogOut, Lock, AlertCircle, RefreshCw, Send, CheckCircle2, ChevronRight } from 'lucide-react';
+import { useSEO } from '@/hooks/useSEO';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
 const API = `${BACKEND_URL}/api`;
@@ -16,6 +17,14 @@ const TIMELINE_STEPS = [
 ];
 
 export const ClientPortal = () => {
+  useSEO({
+    title: 'Client Portal | BikerTechie',
+    description:
+      'Secure login for BikerTechie clients to track project progress, uptime and support tickets.',
+    path: '/portal',
+    noindex: true,
+  });
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

@@ -20,7 +20,7 @@ const footerLinks = {
   resources: [
     { name: 'Cloud Sandbox', path: '/playground' },
     { name: 'Case Studies', path: '/case-studies' },
-    { name: 'Cloud Auditor', path: '/audit' },
+    { name: 'Cloud Auditor', path: '/audit', badge: 'Soon' },
     { name: 'Tech Blog', path: '/blog' },
     { name: 'Client Portal', path: '/portal' },
   ],
@@ -145,8 +145,13 @@ export const Footer = () => {
             <ul className="space-y-1 text-sm text-slate-400">
               {footerLinks.resources.map(link => (
                 <li key={link.name}>
-                  <a href={link.path} onClick={(e) => handleLinkClick(e, link.path)} className="hover:text-white">
+                  <a href={link.path} onClick={(e) => handleLinkClick(e, link.path)} className="hover:text-white inline-flex items-center gap-1.5">
                     {link.name}
+                    {link.badge && (
+                      <span className="text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300/90">
+                        {link.badge}
+                      </span>
+                    )}
                   </a>
                 </li>
               ))}
@@ -186,7 +191,26 @@ export const Footer = () => {
 
         </div>
 
-
+        {/* Bottom bar */}
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>&copy; {currentYear} BikerTechie. All rights reserved.</p>
+          <nav className="flex items-center gap-4">
+            <a
+              href="/privacy"
+              onClick={(e) => handleLinkClick(e, '/privacy')}
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => handleLinkClick(e, '/contact')}
+              className="hover:text-white transition-colors"
+            >
+              Contact
+            </a>
+          </nav>
+        </div>
 
       </div>
     </footer>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Client login area — no public content to index.
+Disallow: /portal
+
+Sitemap: https://bikertechie.com/sitemap.xml
