@@ -121,25 +121,37 @@ else
 fi
 
 step "GitHub deploy credentials"
-if command -v gh >/dev/null 2>&1; then
-  az ad sp create-for-rbac --name bikertechie-deploy --role contributor \
-    --scopes "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP" \
-    --json-auth | gh secret set AZURE_CREDENTIALS
+# Creating the service principal needs permission to register an application in
+# Entra ID, which a subscription owner does not necessarily have. Fail soft: the
+# infrastructure above is what matters, and the app can always be deployed with
+# "az containerapp update", which needs no GitHub credentials at all.
+if ! SP_JSON="$(az ad sp create-for-rbac --name bikertechie-deploy \
+      --role contributor \
+      --scopes "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP" \
+      --json-auth 2>&1)"; then
+  echo "  SKIPPED - could not create the service principal:"
+  printf '%s\n' "$SP_JSON" | sed 's/^/    /'
+  echo
+  echo "  This only blocks deploy-on-push from GitHub Actions; it does not stop"
+  echo "  a deploy. To ship the current image right now:"
+  echo "    az containerapp update --name $APP --resource-group $RESOURCE_GROUP --image $IMAGE"
+  echo "  To fix it, an Entra ID admin must allow app registrations for your user."
+# gh being installed is not enough: Cloud Shell ships it unauthenticated.
+elif command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  printf '%s' "$SP_JSON" | gh secret set AZURE_CREDENTIALS
   echo "  AZURE_CREDENTIALS stored"
 else
-  # No gh (e.g. Azure Cloud Shell): print the JSON so it can be pasted into the
-  # GitHub web UI at Settings > Secrets and variables > Actions.
-  echo "  gh not found - creating the service principal and printing it below."
+  echo "  gh unavailable or not logged in - printing the credential instead."
   echo
-  echo "  Copy EVERYTHING between the two markers, including the braces, into a"
-  echo "  new GitHub repository secret named exactly: AZURE_CREDENTIALS"
+  echo "  Copy EVERYTHING between the markers, braces included, into a new"
+  echo "  repository secret named exactly: AZURE_CREDENTIALS"
   echo "  at https://github.com/bharatydv/Bikertechie-/settings/secrets/actions/new"
   echo
   echo "----------------- COPY FROM HERE -----------------"
-  az ad sp create-for-rbac --name bikertechie-deploy --role contributor     --scopes "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP"     --json-auth
+  printf '%s\n' "$SP_JSON"
   echo "------------------ TO HERE -----------------------"
   echo
-  echo "  This is a credential: paste it into GitHub, then clear your screen."
+  echo "  This is a credential: paste it into GitHub, then run 'clear'."
 fi
 
 FQDN="$(az containerapp show --name "$APP" --resource-group "$RESOURCE_GROUP" \
