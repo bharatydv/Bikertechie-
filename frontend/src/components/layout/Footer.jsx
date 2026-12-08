@@ -20,7 +20,7 @@ const footerLinks = {
   resources: [
     { name: 'Cloud Sandbox', path: '/playground' },
     { name: 'Case Studies', path: '/case-studies' },
-    { name: 'Cloud Auditor', path: '/audit', badge: 'Soon' },
+    { name: 'Website Analyzer', path: '/audit', badge: 'Free' },
     { name: 'Tech Blog', path: '/blog' },
     { name: 'Client Portal', path: '/portal' },
   ],

@@ -1,17 +1,26 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+import asyncio
 import os
 import logging
+from urllib.parse import urlparse
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
+
+try:  # run as package (Docker: uvicorn backend.server:app) or from backend/ directly
+    from . import aeo, auditor, integrations
+except ImportError:
+    import aeo
+    import auditor
+    import integrations
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -198,19 +207,9 @@ async def get_training_enrollments():
 
 # Audit Models
 class AuditRequest(BaseModel):
-    url: str
-
-class AuditDetailItem(BaseModel):
-    name: str
-    status: str
-    message: str
-
-class AuditResponse(BaseModel):
-    url: str
-    overall_grade: str
-    overall_score: int
-    load_time_seconds: float
-    checks: List[AuditDetailItem]
+    url: str = Field(..., min_length=1, max_length=2048)
+    competitor: Optional[str] = Field(None, max_length=2048)
+    location: Optional[int] = None
 
 # Portal Models
 class TicketItem(BaseModel):
@@ -228,39 +227,109 @@ class PortalStatusResponse(BaseModel):
     api_latency_ms: int
     active_tickets: List[TicketItem]
 
-# Audit Endpoint
-@api_router.post("/audit", response_model=AuditResponse)
-async def perform_audit(request: AuditRequest):
-    url = request.url
-    # Simple logic to determine a grade based on url length or random
-    score = 75 + (len(url) % 20)
-    if score >= 90:
-        grade = "A"
-    elif score >= 80:
-        grade = "B"
-    elif score >= 70:
-        grade = "C"
-    else:
-        grade = "D"
-        
-    import random
-    load_time = round(random.uniform(0.8, 2.4), 2)
-    
-    checks = [
-        AuditDetailItem(name="SSL Certificate", status="pass", message="Valid SSL certificate issued by Let's Encrypt, expiring in 74 days."),
-        AuditDetailItem(name="Page Load Time", status="pass" if load_time < 1.5 else "warning", message=f"Full page loaded in {load_time}s."),
-        AuditDetailItem(name="Security Headers", status="fail", message="Missing Security Headers (HSTS, Content-Security-Policy)."),
-        AuditDetailItem(name="SEO Meta Tags", status="pass" if len(url) < 25 else "warning", message="Meta description tag is present, but OpenGraph image is missing."),
-        AuditDetailItem(name="Image Optimization", status="warning", message="3 large images detected without modern formats (WebP/AVIF).")
-    ]
-    
-    return AuditResponse(
-        url=url,
-        overall_grade=grade,
-        overall_score=score,
-        load_time_seconds=load_time,
-        checks=checks
-    )
+# Audit Endpoint — a real, live audit (see auditor.py). Nothing is simulated.
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+@api_router.post("/audit")
+async def perform_audit(payload: AuditRequest, request: Request):
+    if not auditor.rate_limiter.allow(_client_ip(request)):
+        raise HTTPException(status_code=429, detail="You've run a lot of audits in a short time. Please wait a few minutes and try again.")
+
+    competitor = (payload.competitor or "").strip()
+    try:
+        primary_url = auditor.normalize_url(payload.url)
+        competitor_url = auditor.normalize_url(competitor) if competitor else None
+    except auditor.AuditError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
+    if competitor_url and urlparse(competitor_url).hostname == urlparse(primary_url).hostname:
+        raise HTTPException(status_code=400, detail="Enter a different domain to compare against.")
+
+    location = payload.location if payload.location in integrations.LOCATIONS else integrations.DEFAULT_LOCATION
+
+    def extra(result, name):
+        if isinstance(result, Exception):
+            logger.exception("%s failed", name, exc_info=result)
+            return {"status": "error", "message": f"{name} data couldn't be loaded."}
+        return result
+
+    async def analyze(u):
+        """Audit one site. PageSpeed (free, slowest) starts at once; paid search data starts
+        only after the site has actually loaded, so a dead or timed-out site costs nothing."""
+        psi_task = asyncio.ensure_future(asyncio.to_thread(integrations.pagespeed, u))
+        try:
+            report = await asyncio.to_thread(auditor.cached_audit, u)
+        except auditor.AuditError as exc:
+            psi_task.cancel()
+            return None, exc
+        except Exception as exc:
+            psi_task.cancel()
+            logger.exception("Audit of %s failed", u, exc_info=exc)
+            return None, auditor.AuditError(f"Something went wrong while analyzing {urlparse(u).hostname}.", 500)
+        async def search_then_prompts():
+            sd = await asyncio.to_thread(integrations.search_data, report["domain"], location)
+            prompts = None
+            if sd.get("status") != "not_configured":
+                topic = aeo.auto_topic(report, sd)
+                if topic:
+                    prompts = await asyncio.to_thread(integrations.ai_prompts, topic, report["domain"], location, None)
+            return sd, prompts
+
+        both, psi = await asyncio.gather(search_then_prompts(), psi_task, return_exceptions=True)
+        search, prompts = both if not isinstance(both, Exception) else (extra(both, "Search"), None)
+        full = auditor.rescore(report, aeo.visibility_checks(search, prompts, auditor._check))
+        return {**full, "pagespeed": extra(psi, "PageSpeed"), "search": search, "ai_prompts": prompts,
+                "competitors": aeo.competitor_summary(report["domain"], search, prompts)}, None
+
+    targets = [primary_url] + ([competitor_url] if competitor_url else [])
+    outcomes = await asyncio.gather(*(analyze(u) for u in targets))
+
+    primary, primary_err = outcomes[0]
+    if primary_err:
+        raise HTTPException(status_code=primary_err.status_code, detail=primary_err.message)
+
+    response = {"primary": primary, "competitor": None, "competitor_error": None, "comparison": None,
+                "location": location}
+    if competitor_url:
+        comp, comp_err = outcomes[1]
+        if comp_err:
+            response["competitor_error"] = comp_err.message
+        else:
+            gap = await asyncio.to_thread(integrations.keyword_gap, primary["domain"], comp["domain"], location)
+            response["competitor"] = comp
+            response["comparison"] = {**auditor.compare_reports(primary, comp), "keyword_gap": extra(gap, "Keyword gap")}
+    return response
+
+
+class AiPromptsRequest(BaseModel):
+    topic: str = Field(..., min_length=1, max_length=80)
+    domain: Optional[str] = Field(None, max_length=253)
+    location: Optional[int] = None
+    platform: Optional[str] = Field(None, max_length=20)
+
+
+@api_router.post("/ai-prompts")
+async def ai_prompts(payload: AiPromptsRequest, request: Request):
+    """What people ask AI tools about a topic (paid lookup, run on demand)."""
+    if not auditor.rate_limiter.allow(_client_ip(request)):
+        raise HTTPException(status_code=429, detail="You've run a lot of searches in a short time. Please wait a few minutes and try again.")
+    result = await asyncio.to_thread(integrations.ai_prompts, payload.topic, payload.domain,
+                                     payload.location or integrations.DEFAULT_LOCATION, payload.platform)
+    if result["status"] == "invalid":
+        raise HTTPException(status_code=400, detail=result["message"])
+    return result
+
+
+@api_router.get("/audit/config")
+async def audit_config():
+    """Which optional data sources are switched on (no secrets, no spend figures)."""
+    st = integrations.status()
+    return {"pagespeed": st["pagespeed"], "search_data": st["dataforseo"], "locations": st["locations"],
+            "default_location": integrations.DEFAULT_LOCATION}
 
 # Portal Endpoint
 @api_router.get("/portal/status", response_model=PortalStatusResponse)
