@@ -100,6 +100,38 @@ def pagespeed_configured() -> bool:
     return bool(os.environ.get("PAGESPEED_API_KEY"))
 
 
+_LEARN_MORE = re.compile(r"\s*\[(?:Learn|See)[^\]]*\]\([^)]*\)\.?", re.I)
+
+
+def _audit_targets(audit: Dict[str, object], limit: int = 3) -> List[Dict[str, str]]:
+    """The page elements or files a Lighthouse audit points at, for "where is this?"."""
+    details = audit.get("details") or {}
+    items = details.get("items") or []
+    if details.get("type") == "list":  # list of tables
+        items = [i for sub in items for i in (sub.get("items") or [])]
+    out: List[Dict[str, str]] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        node = it.get("node") if isinstance(it.get("node"), dict) else None
+        source = it.get("source") if isinstance(it.get("source"), dict) else None
+        if node:
+            entry = {"label": str(node.get("nodeLabel") or "")[:120], "code": str(node.get("snippet") or node.get("selector") or "")[:200]}
+        elif isinstance(it.get("href"), str):  # link-text audit: {"href", "text"}
+            entry = {"label": f"“{str(it.get('text') or '')[:80]}”", "code": it["href"][:200]}
+        elif isinstance(it.get("url"), str):
+            entry = {"label": "", "code": it["url"][:200]}
+        elif source and source.get("url"):
+            entry = {"label": "", "code": str(source["url"])[:200]}
+        else:
+            continue
+        if (entry["label"] or entry["code"]) and entry not in out:
+            out.append(entry)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def pagespeed(url: str, strategy: str = "mobile") -> Dict[str, object]:
     """Lighthouse lab scores + Chrome UX Report field data for one URL."""
     key = os.environ.get("PAGESPEED_API_KEY")
@@ -136,10 +168,17 @@ def pagespeed(url: str, strategy: str = "mobile") -> Dict[str, object]:
             if ref.get("group") == "metrics" or score is None or a.get("scoreDisplayMode") in ("informative", "notApplicable", "manual"):
                 continue
             if score < 0.9:
+                # Speed items are suggestions with an estimated saving; SEO and
+                # accessibility audits are pass/fail rules the page breaks.
+                suggestion = cat_id == "performance" and a.get("scoreDisplayMode") in ("metricSavings", "numeric")
                 out.append({
                     "id": ref.get("id"),
+                    "category": cat_id,
                     "title": a.get("title"),
                     "display": a.get("displayValue"),
+                    "description": _plain(_LEARN_MORE.sub("", a.get("description") or "")),
+                    "targets": _audit_targets(a),
+                    "status": "warning" if suggestion else "fail",
                     "score": score,
                     "weight": ref.get("weight", 0),
                 })

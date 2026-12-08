@@ -555,7 +555,11 @@ export const PageSpeedPanel = ({ psi }) => {
   if (psi.status !== 'ok') return <SourceNotice source={psi} what="Google PageSpeed" />;
 
   const fmtField = (m) => (m.value == null ? '—' : m.unit === 'cls' ? m.value : m.value >= 1000 ? `${(m.value / 1000).toFixed(1)} s` : `${m.value} ms`);
-  const issues = [...psi.opportunities, ...psi.seo_issues, ...psi.accessibility_issues];
+  const groups = [
+    { key: 'speed', title: 'Speed', hint: 'Suggestions to load faster, with Google’s estimated saving.', items: psi.opportunities },
+    { key: 'seo', title: 'SEO', hint: 'Search rules the page breaks.', items: psi.seo_issues },
+    { key: 'a11y', title: 'Accessibility', hint: 'Problems for screen readers, keyboards and touch users. Google counts these too.', items: psi.accessibility_issues },
+  ].filter((g) => g.items?.length);
 
   return (
     <div className="space-y-6">
@@ -624,20 +628,56 @@ export const PageSpeedPanel = ({ psi }) => {
         )}
       </div>
 
-      {issues.length > 0 && (
+      {groups.length > 0 && (
         <Card>
-          <CardHeader title="Google's recommendations" subtitle="Failed Lighthouse audits, worst first." />
-          <ul className="divide-y divide-white/[0.05]">
-            {issues.map((a) => (
-              <li key={a.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                <span className="flex items-center gap-3 text-sm text-slate-200">
-                  <StatusBadge status={a.score >= 0.5 ? 'warning' : 'fail'} compact />
-                  {a.title}
-                </span>
-                {a.display && <span className="text-xs text-slate-400 shrink-0">{a.display}</span>}
-              </li>
-            ))}
-          </ul>
+          <CardHeader title="Google's recommendations" subtitle="From Google's Lighthouse test. Click an item to see what it means and where it is." />
+          {groups.map((g) => (
+            <div key={g.key} className="border-t border-white/[0.05]">
+              <div className="px-5 pt-4 pb-1">
+                <p className="text-xs font-semibold text-slate-200">{g.title} <span className="text-slate-500 font-normal">· {g.items.length}</span></p>
+                <p className="text-[11px] text-slate-500">{g.hint}</p>
+              </div>
+              <ul className="divide-y divide-white/[0.04]">
+                {g.items.map((a) => {
+                  const status = a.status || (a.score >= 0.5 ? 'warning' : 'fail');
+                  return (
+                    <li key={a.id}>
+                      <details className="group">
+                        <summary className="flex items-center justify-between gap-3 px-5 py-3 cursor-pointer list-none hover:bg-white/[0.03]">
+                          <span className="flex items-center gap-3 text-sm text-slate-200 min-w-0">
+                            <StatusBadge status={status} compact />
+                            <span className="truncate">{a.title}</span>
+                          </span>
+                          <span className="flex items-center gap-3 shrink-0 text-xs text-slate-400">
+                            {a.display}
+                            <span className="text-[10px] uppercase tracking-wider text-slate-500 w-14 text-right">
+                              {status === 'fail' ? 'Fix' : 'Improve'}
+                            </span>
+                          </span>
+                        </summary>
+                        <div className="px-5 pb-4 pl-12 space-y-2">
+                          {a.description && <p className="text-xs text-slate-400 leading-relaxed">{a.description}</p>}
+                          {a.targets?.length > 0 && (
+                            <div>
+                              <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Where</p>
+                              <ul className="space-y-1">
+                                {a.targets.map((t, i) => (
+                                  <li key={i} className="text-[11px]">
+                                    {t.label && <span className="text-slate-300">{t.label} </span>}
+                                    {t.code && <code className="text-slate-500 break-all">{t.code}</code>}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </Card>
       )}
     </div>
