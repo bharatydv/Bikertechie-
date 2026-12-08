@@ -162,7 +162,7 @@ export const OverviewTab = ({ report, onTab, onFix }) => {
 };
 
 /** Top three Google and AI-answer competitors, linking to the full Competitors tab. */
-const CompetitorSnapshot = ({ report, onTab }) => {
+export const CompetitorSnapshot = ({ report, onTab }) => {
   const c = report.competitors;
   const google = (c?.organic || []).slice(0, 3);
   const ai = (c?.ai || []).slice(0, 3);

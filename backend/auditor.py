@@ -56,6 +56,52 @@ class AuditError(Exception):
         self.status_code = status_code
 
 
+# Statuses that mean "the site is up but won't serve an automated visitor".
+BLOCK_STATUSES = {401, 403, 429, 503}
+
+
+class SiteBlocked(AuditError):
+    """The site answered, but refused to serve the page to our crawler."""
+
+    def __init__(self, host: str, status: int, final_url: str):
+        reason = "rate-limited" if status == 429 else "blocked"
+        super().__init__(f"{host} {reason} our automated check (HTTP {status}), so its page couldn't be read.", 422)
+        self.host = host
+        self.status = status
+        self.final_url = final_url
+
+
+def _retry_after(value: Optional[str]) -> Optional[int]:
+    """Seconds from a Retry-After header; HTTP-date form is ignored."""
+    try:
+        return int((value or "").strip())
+    except ValueError:
+        return None
+
+
+def blocked_report(exc: SiteBlocked) -> Dict[str, object]:
+    """A report shell for a site that refused us: only outside data sources fill it."""
+    return {
+        "blocked": True,
+        "domain": _registrable(exc.host),
+        "url": exc.final_url,
+        "final_url": exc.final_url,
+        "status_code": exc.status,
+        "audited_at": datetime.now(timezone.utc).isoformat(),
+        "favicon": None,
+        "cached": False,
+        "checks": [],
+        "categories": {},
+        "overall_score": 0,
+        "overall_grade": "F",
+        "keywords": [],
+        "technologies": [],
+        "seo": {},
+        "aeo": None,
+        "summary": None,
+    }
+
+
 # --------------------------------------------------------------------------- #
 # URL validation & SSRF protection
 # --------------------------------------------------------------------------- #
@@ -744,12 +790,20 @@ def audit_site(raw_url: str) -> Dict[str, object]:
             raise
         cold_start = True
         page = fetch(url, timeout=(CONNECT_TIMEOUT, 30.0))
+    if page.status in (429, 503):
+        # Honour a short Retry-After once; longer waits are reported as a block.
+        wait = _retry_after(page.headers.get("retry-after"))
+        if wait is not None and wait <= 5:
+            time.sleep(max(wait, 1))
+            page = fetch(url)
     final = urlparse(page.url)
     final_host = final.hostname or host
     base_domain = _registrable(final_host)
     origin = f"{final.scheme}://{final.netloc}"
 
     ctype = page.headers.get("content-type", "")
+    if page.status in BLOCK_STATUSES:
+        raise SiteBlocked(final_host, page.status, page.url)
     if page.status >= 400:
         raise AuditError(f"{final_host} responded with HTTP {page.status}, so there's no page to analyze.", 422)
     if "html" not in ctype.lower() and not page.body.lstrip()[:200].lower().startswith((b"<!doctype", b"<html")):

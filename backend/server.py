@@ -257,12 +257,19 @@ async def perform_audit(payload: AuditRequest, request: Request):
             return {"status": "error", "message": f"{name} data couldn't be loaded."}
         return result
 
-    async def analyze(u):
+    async def analyze(u, allow_partial=False):
         """Audit one site. PageSpeed (free, slowest) starts at once; paid search data starts
         only after the site has actually loaded, so a dead or timed-out site costs nothing."""
         psi_task = asyncio.ensure_future(asyncio.to_thread(integrations.pagespeed, u))
         try:
             report = await asyncio.to_thread(auditor.cached_audit, u)
+        except auditor.SiteBlocked as exc:
+            # The site refused our crawler. Google's PageSpeed and search data don't need
+            # our fetch, so the main site still gets a partial report.
+            if not allow_partial:
+                psi_task.cancel()
+                return None, exc
+            report = auditor.blocked_report(exc)
         except auditor.AuditError as exc:
             psi_task.cancel()
             return None, exc
@@ -286,7 +293,7 @@ async def perform_audit(payload: AuditRequest, request: Request):
                 "competitors": aeo.competitor_summary(report["domain"], search, prompts)}, None
 
     targets = [primary_url] + ([competitor_url] if competitor_url else [])
-    outcomes = await asyncio.gather(*(analyze(u) for u in targets))
+    outcomes = await asyncio.gather(*(analyze(u, allow_partial=(u == primary_url)) for u in targets))
 
     primary, primary_err = outcomes[0]
     if primary_err:
@@ -296,7 +303,10 @@ async def perform_audit(payload: AuditRequest, request: Request):
                 "location": location}
     if competitor_url:
         comp, comp_err = outcomes[1]
-        if comp_err:
+        if primary.get("blocked"):
+            response["competitor_error"] = (f"{primary['domain']} blocks automated checks, so a side-by-side "
+                                            "comparison isn't possible. Its partial report is shown instead.")
+        elif comp_err:
             response["competitor_error"] = comp_err.message
         else:
             gap = await asyncio.to_thread(integrations.keyword_gap, primary["domain"], comp["domain"], location)

@@ -12,7 +12,8 @@ import {
   KeywordsTab, LinksTab, OverviewTab, PerformanceTab, SecurityTab, SeoTab, TechTab,
 } from '@/components/audit/ReportTabs';
 import { CompareTab } from '@/components/audit/CompareTab';
-import { AiSearchTab, SearchTab } from '@/components/audit/SearchAeoTabs';
+import { AiSearchTab, PageSpeedPanel, SearchTab } from '@/components/audit/SearchAeoTabs';
+import { BlockedAiTab, BlockedOverview } from '@/components/audit/BlockedTabs';
 import { CompetitorsTab } from '@/components/audit/CompetitorsTab';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
@@ -296,17 +297,20 @@ export const Auditor = () => {
   const hasSearch = Object.values(primary?.search?.sections || {}).some((sec) => sec.status === 'ok');
   const comp = primary?.competitors;
   const hasCompetitors = Boolean(comp?.organic?.length || comp?.ai?.length || comp?.ai_platforms?.length);
-  const baseTabs = TABS.filter((t) => t.needs !== 'competitors' || hasCompetitors);
+  // A site that refused our crawler only gets the tabs that outside data can fill.
+  const blocked = Boolean(primary?.blocked);
+  const psiOk = primary?.pagespeed?.status === 'ok';
+  const blockedTabs = { overview: true, competitors: true, seo: hasSearch, ai: true, performance: psiOk };
+  const baseTabs = TABS.filter((t) => (t.needs !== 'competitors' || hasCompetitors) && (!blocked || blockedTabs[t.key]));
   const tabs = competitor
     ? [...baseTabs.slice(0, 1), { key: 'compare', label: `vs ${competitor.domain}`, icon: Swords }, ...baseTabs.slice(1)]
     : baseTabs;
   const seoSubs = [
-    { key: 'checks', label: 'SEO checks', score: primary?.categories.seo.score },
+    ...(blocked ? [] : [{ key: 'checks', label: 'SEO checks', score: primary?.categories?.seo?.score }]),
     ...(hasSearch ? [{ key: 'rankings', label: 'Google rankings' }] : []),
-    { key: 'keywords', label: 'On-page keywords' },
-    { key: 'links', label: 'Links' },
+    ...(blocked ? [] : [{ key: 'keywords', label: 'On-page keywords' }, { key: 'links', label: 'Links' }]),
   ];
-  const seoSub = seoSubs.some((x) => x.key === subs.seo) ? subs.seo : 'checks';
+  const seoSub = seoSubs.some((x) => x.key === subs.seo) ? subs.seo : seoSubs[0]?.key;
 
   const compareWith = (rival) => {
     const next = { domain: domainParam, vs: rival };
@@ -508,7 +512,9 @@ export const Auditor = () => {
                 </div>
 
                 <div role="tabpanel">
-                  {tab === 'overview' && <OverviewTab report={primary} onTab={go} onFix={() => navigate('/contact')} />}
+                  {tab === 'overview' && (blocked
+                    ? <BlockedOverview report={primary} onTab={go} />
+                    : <OverviewTab report={primary} onTab={go} onFix={() => navigate('/contact')} />)}
                   {tab === 'compare' && competitor && <CompareTab a={primary} b={competitor} comparison={data.comparison} />}
                   {tab === 'competitors' && <CompetitorsTab report={primary} onCompare={compareWith} />}
                   {tab === 'seo' && (
@@ -520,10 +526,11 @@ export const Auditor = () => {
                       {seoSub === 'links' && <LinksTab report={primary} />}
                     </>
                   )}
-                  {tab === 'ai' && <AiSearchTab report={primary} view={subs.ai} onView={(k) => go(`ai:${k}`)} />}
-                  {tab === 'security' && <SecurityTab report={primary} />}
-                  {tab === 'performance' && <PerformanceTab report={primary} />}
-                  {tab === 'tech' && <TechTab report={primary} />}
+                  {tab === 'ai' && blocked && <BlockedAiTab report={primary} />}
+                  {tab === 'ai' && !blocked && <AiSearchTab report={primary} view={subs.ai} onView={(k) => go(`ai:${k}`)} />}
+                  {tab === 'security' && !blocked && <SecurityTab report={primary} />}
+                  {tab === 'performance' && (blocked ? <PageSpeedPanel psi={primary.pagespeed} /> : <PerformanceTab report={primary} />)}
+                  {tab === 'tech' && !blocked && <TechTab report={primary} />}
                 </div>
 
                 {/* CTA */}

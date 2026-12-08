@@ -266,7 +266,7 @@ const ViewCard = ({ active, onClick, label, info, children }) => (
   </button>
 );
 
-const AiVisibilityCard = ({ report }) => {
+export const AiVisibilityCard = ({ report }) => {
   const ai = sectionData(report.search, 'ai_visibility');
   const aiSection = section(report.search, 'ai_visibility');
   const maxPlatform = Math.max(1, ...(ai?.platforms || []).map((p) => p.mentions));
