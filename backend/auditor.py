@@ -726,7 +726,7 @@ def _grade(score: int) -> str:
     return "F"
 
 
-CATEGORIES = ("seo", "aeo", "geo", "aio", "security", "performance")
+CATEGORIES = ("seo", "aeo", "geo", "aio", "local", "security", "performance")
 
 
 def score_checks(checks: List[Dict[str, object]]):

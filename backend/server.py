@@ -16,10 +16,11 @@ from datetime import datetime, timezone
 
 
 try:  # run as package (Docker: uvicorn backend.server:app) or from backend/ directly
-    from . import aeo, auditor, integrations
+    from . import aeo, auditor, full_audit, integrations
 except ImportError:
     import aeo
     import auditor
+    import full_audit
     import integrations
 
 ROOT_DIR = Path(__file__).parent
@@ -261,6 +262,8 @@ async def perform_audit(payload: AuditRequest, request: Request):
         """Audit one site. PageSpeed (free, slowest) starts at once; paid search data starts
         only after the site has actually loaded, so a dead or timed-out site costs nothing."""
         psi_task = asyncio.ensure_future(asyncio.to_thread(integrations.pagespeed, u))
+        # The multi-page crawl (free, ~10 s) runs alongside the single-page audit.
+        crawl_task = asyncio.ensure_future(asyncio.to_thread(full_audit.cached_crawl, u))
         try:
             report = await asyncio.to_thread(auditor.cached_audit, u)
         except auditor.SiteBlocked as exc:
@@ -289,6 +292,7 @@ async def perform_audit(payload: AuditRequest, request: Request):
         both, psi = await asyncio.gather(search_then_prompts(), psi_task, return_exceptions=True)
         search, prompts = both if not isinstance(both, Exception) else (extra(both, "Search"), None)
         full = auditor.rescore(report, aeo.visibility_checks(search, prompts, auditor._check))
+        full = full_audit.merge(full, await crawl_task)
         return {**full, "pagespeed": extra(psi, "PageSpeed"), "search": search, "ai_prompts": prompts,
                 "competitors": aeo.competitor_summary(report["domain"], search, prompts)}, None
 

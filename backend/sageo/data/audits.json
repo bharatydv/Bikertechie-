@@ -1,0 +1,1376 @@
+{
+ "seo": {
+  "name": "SEO",
+  "title": "SEO audit — technical, on-page & local",
+  "sub": "How well the site ranks in Google.",
+  "overall": 66,
+  "acc": "#2563EB",
+  "soft": "#E8EFFD",
+  "accd": "#1D4ED8",
+  "cats": [
+   {
+    "name": "Crawling & Indexing",
+    "icon": "search",
+    "score": 64,
+    "checks": [
+     {
+      "n": "Important pages are crawlable",
+      "s": "pass",
+      "d": "All key pages are reachable through internal links; no orphan pages found."
+     },
+     {
+      "n": "robots.txt configured correctly",
+      "s": "warn",
+      "d": "robots.txt is blocking /assets/ — Googlebot needs CSS & JS to render pages.",
+      "fix": "Allow crawling of CSS and JavaScript so Google can render your pages properly."
+     },
+     {
+      "n": "XML sitemap submitted",
+      "s": "fail",
+      "d": "Looks for the sitemap where robots.txt says it is, then at /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml.",
+      "fix": "Generate a sitemap of your canonical URLs (max 50,000 each, with lastmod) and submit it in Search Console."
+     },
+     {
+      "n": "Pages indexable (no accidental noindex)",
+      "s": "pass",
+      "d": "Checks every page read for a noindex meta tag, and the home page for an X-Robots-Tag: noindex header."
+     },
+     {
+      "n": "Canonical tags set",
+      "s": "warn",
+      "d": "Every page read should declare exactly one canonical URL, pointing at a live page.",
+      "fix": "Add <link rel=\"canonical\"> to each page so ranking signals aren't split across duplicates."
+     },
+     {
+      "n": "Duplicate content resolved",
+      "s": "warn",
+      "d": "Pages that share a title or meta description compete with each other for the same searches.",
+      "fix": "301-redirect to one canonical version (e.g. https + non-www) so each page has a single URL."
+     },
+     {
+      "n": "Sitemap URLs are live and indexable",
+      "s": "nd",
+      "d": "Every URL a sitemap lists should load directly (no errors, no redirects) and be indexable.",
+      "fix": "Regenerate the sitemap so it lists only final, 200-status, indexable URLs."
+     },
+     {
+      "n": "Missing pages return 404 (no soft 404s)",
+      "s": "nd",
+      "d": "A URL that doesn't exist must return 404 or 410, not 200 or a redirect to the home page.",
+      "fix": "Configure the server or CMS to return a real 404 status on its not-found page."
+     },
+     {
+      "n": "Pages indexed in Google (Search Console)",
+      "s": "nd",
+      "d": "Google's own index verdict for the home page and a sample of sitemap URLs.",
+      "fix": "Open the non-indexed URLs in Search Console's URL Inspection, fix the stated reason, then request indexing."
+     }
+    ]
+   },
+   {
+    "name": "Technical & Architecture",
+    "icon": "gear",
+    "score": 74,
+    "checks": [
+     {
+      "n": "HTTPS on all pages",
+      "s": "pass",
+      "d": "Every page is served securely over HTTPS."
+     },
+     {
+      "n": "Mobile-first / responsive",
+      "s": "pass",
+      "d": "Same content on mobile and desktop; passes the Mobile-Friendly test."
+     },
+     {
+      "n": "Mobile usability",
+      "s": "warn",
+      "d": "The viewport should fit the device width and must not disable pinch-zoom.",
+      "fix": "Increase spacing between clickable elements and raise small font sizes."
+     },
+     {
+      "n": "Site architecture / crawl depth",
+      "s": "pass",
+      "d": "Important pages are within 3 clicks of the homepage."
+     },
+     {
+      "n": "URL structure",
+      "s": "warn",
+      "d": "Several URLs use long query strings instead of descriptive paths.",
+      "fix": "Use short, descriptive, keyword-friendly URLs; avoid messy parameters."
+     },
+     {
+      "n": "Broken links & redirect chains",
+      "s": "warn",
+      "d": "7 broken internal links and 3 redirect chains found.",
+      "fix": "Fix or 301-redirect broken links; collapse redirect chains to a single hop."
+     },
+     {
+      "n": "HTTP and www versions redirect to one URL",
+      "s": "nd",
+      "d": "http:// and the www / non-www twin should 301 to the one version you want indexed.",
+      "fix": "Add a site-wide 301 from http:// and from the other host name to your canonical https:// host."
+     },
+     {
+      "n": "No mixed content on HTTPS pages",
+      "s": "nd",
+      "d": "Scripts, stylesheets, frames and images on HTTPS pages must load over https://.",
+      "fix": "Change every http:// resource URL to https:// (or protocol-relative), or add Content-Security-Policy: upgrade-insecure-requests."
+     },
+     {
+      "n": "Server response time (TTFB)",
+      "s": "nd",
+      "d": "How long the server takes to start answering — every other speed metric waits on it.",
+      "fix": "Add page caching or a CDN, and cut slow database or plugin work before the first byte."
+     },
+     {
+      "n": "Text compression (gzip / brotli)",
+      "s": "nd",
+      "d": "HTML should be compressed in transit; it usually shrinks by 70% or more.",
+      "fix": "Enable gzip or brotli for text/html, CSS and JS in the server or CDN."
+     },
+     {
+      "n": "Favicon set",
+      "s": "nd",
+      "d": "Google shows your favicon beside every result on mobile and desktop.",
+      "fix": "Add a square icon (48px or larger) and declare it with <link rel=\"icon\" href=\"/favicon.png\">."
+     }
+    ]
+   },
+   {
+    "name": "Core Web Vitals & Page Experience",
+    "icon": "gauge",
+    "score": 46,
+    "checks": [
+     {
+      "n": "Largest Contentful Paint (LCP)",
+      "s": "fail",
+      "d": "3.4s on mobile — target is under 2.5s.",
+      "fix": "Compress the hero image, preload fonts, use a CDN, and improve server response time."
+     },
+     {
+      "n": "Interaction to Next Paint (INP)",
+      "s": "warn",
+      "d": "240ms — target is under 200ms.",
+      "fix": "Reduce and defer JavaScript; break up long tasks so the page responds faster."
+     },
+     {
+      "n": "Cumulative Layout Shift (CLS)",
+      "s": "pass",
+      "d": "0.04 — well under the 0.1 threshold."
+     },
+     {
+      "n": "PageSpeed score (mobile)",
+      "s": "fail",
+      "d": "Google PageSpeed Insights performance score for the home page on mobile.",
+      "fix": "Optimize images, defer non-critical JS/CSS, enable caching, and remove unused code."
+     },
+     {
+      "n": "Image optimization",
+      "s": "warn",
+      "d": "18 images are uncompressed or missing dimensions.",
+      "fix": "Compress and serve next-gen formats (WebP/AVIF); set width/height to avoid layout shift."
+     },
+     {
+      "n": "Render-blocking resources",
+      "s": "warn",
+      "d": "3 render-blocking scripts delay first paint.",
+      "fix": "Defer or async non-critical scripts and inline critical CSS."
+     }
+    ]
+   },
+   {
+    "name": "On-Page SEO",
+    "icon": "doc",
+    "score": 62,
+    "checks": [
+     {
+      "n": "Unique title tags (50–60 chars)",
+      "s": "warn",
+      "d": "5 pages share duplicate titles; 3 titles run over 60 characters.",
+      "fix": "Write a unique, concise title per page with the main keyword near the front."
+     },
+     {
+      "n": "Meta descriptions (150–160 chars)",
+      "s": "fail",
+      "d": "22 pages are missing meta descriptions.",
+      "fix": "Add a compelling 150–160 character description with a call-to-action to lift click-through rate."
+     },
+     {
+      "n": "Heading structure (single H1)",
+      "s": "pass",
+      "d": "One H1 per page, with heading levels that don't skip (H1 straight to H3)."
+     },
+     {
+      "n": "Image alt text",
+      "s": "warn",
+      "d": "31 images are missing alt text.",
+      "fix": "Add descriptive alt text for accessibility and image search."
+     },
+     {
+      "n": "Internal linking",
+      "s": "pass",
+      "d": "Good contextual internal linking; no orphan pages."
+     },
+     {
+      "n": "Snippet / featured-snippet optimization",
+      "s": "warn",
+      "d": "Answers aren't formatted to win featured snippets.",
+      "fix": "Put a concise 40–60 word answer under a clear question heading; use lists and tables where relevant."
+     },
+     {
+      "n": "Open Graph / social share tags",
+      "s": "nd",
+      "d": "og:title and og:image decide what a shared link looks like in social and chat apps.",
+      "fix": "Add og:title, og:description and og:image meta tags to every page template."
+     }
+    ]
+   },
+   {
+    "name": "Content & Keywords",
+    "icon": "target",
+    "score": 58,
+    "checks": [
+     {
+      "n": "Keyword research & mapping",
+      "s": "warn",
+      "d": "8 pages have no clear target keyword mapped to them.",
+      "fix": "Assign one primary keyword (by search volume & intent) to each page and optimize for it."
+     },
+     {
+      "n": "Content quality (E-E-A-T)",
+      "s": "warn",
+      "d": "Blog posts lack author bios, credentials, and cited sources — risky for health (YMYL) topics.",
+      "fix": "Add clear authorship, credentials, and reputable citations; keep content accurate and updated."
+     },
+     {
+      "n": "Thin content",
+      "s": "warn",
+      "d": "Pages with under 300 words rarely rank and drag down how Google rates the site.",
+      "fix": "Expand thin pages to fully answer the query, or merge/redirect low-value ones."
+     },
+     {
+      "n": "Content freshness",
+      "s": "warn",
+      "d": "9 pages haven't been updated in 18+ months.",
+      "fix": "Refresh stale pages with current info; run a periodic content audit."
+     },
+     {
+      "n": "Structured for AI answers (SGE)",
+      "s": "fail",
+      "d": "No FAQ or concise answer blocks for AI Overviews / generative search.",
+      "fix": "Add FAQ sections and bulleted, factual answer blocks that AI can lift."
+     },
+     {
+      "n": "Keyword cannibalization (Search Console)",
+      "s": "nd",
+      "d": "Two of your pages splitting impressions for one search usually means neither ranks as well as one would.",
+      "fix": "Merge the competing pages, or retarget one of them and link it to the other."
+     }
+    ]
+   },
+   {
+    "name": "Structured Data",
+    "icon": "code",
+    "score": 28,
+    "checks": [
+     {
+      "n": "Schema markup (JSON-LD)",
+      "s": "fail",
+      "d": "No structured data found on the site.",
+      "fix": "Add schema.org JSON-LD for your key content types."
+     },
+     {
+      "n": "LocalBusiness schema",
+      "s": "fail",
+      "d": "LocalBusiness markup, or a subtype such as Dentist, Plumber or Restaurant.",
+      "fix": "Add LocalBusiness schema with full NAP, opening hours, geo-coordinates and price range."
+     },
+     {
+      "n": "FAQ / rich-result schema",
+      "s": "fail",
+      "d": "No FAQ schema; you're losing rich results and AI Overview citations.",
+      "fix": "Add FAQPage schema with concise question-and-answer pairs."
+     },
+     {
+      "n": "Article schema on blog",
+      "s": "warn",
+      "d": "Blog posts have no Article markup.",
+      "fix": "Add Article schema (headline, author, datePublished) to blog posts."
+     },
+     {
+      "n": "Breadcrumb schema",
+      "s": "warn",
+      "d": "Breadcrumbs shown but not marked up.",
+      "fix": "Add BreadcrumbList schema, then verify with the Rich Results Test."
+     }
+    ]
+   },
+   {
+    "name": "Off-Page / Backlinks",
+    "icon": "link",
+    "score": 42,
+    "checks": [
+     {
+      "n": "Paid / UGC links marked nofollow",
+      "s": "pass",
+      "d": "Sponsored and user-generated links are correctly rel=\"nofollow\"/\"sponsored\"."
+     },
+     {
+      "n": "Brand mentions & social presence",
+      "s": "warn",
+      "d": "Low brand-search volume and incomplete social profiles.",
+      "fix": "Build brand presence and complete/consistent social profiles to strengthen signals."
+     },
+     {
+      "n": "Referring domains",
+      "s": "nd",
+      "d": "How many separate sites link to you — still one of Google's strongest ranking signals.",
+      "fix": "Earn links: original data, guest articles, partner pages and digital PR."
+     },
+     {
+      "n": "Spammy / toxic backlinks",
+      "s": "nd",
+      "d": "DataForSEO's spam score for the links pointing at your site.",
+      "fix": "Review the worst referring domains; disavow only links you bought or that caused a manual action."
+     },
+     {
+      "n": "Anchor text distribution",
+      "s": "nd",
+      "d": "A natural profile is mostly branded or bare-URL anchors; heavy exact-match anchors look built.",
+      "fix": "Stop building exact-match anchors and ask for branded links instead."
+     },
+     {
+      "n": "Backlinks to broken pages",
+      "s": "nd",
+      "d": "Links from other sites that land on a 404 on yours pass no value.",
+      "fix": "301 each broken target URL to the closest live page."
+     },
+     {
+      "n": "Link growth (new vs lost referring domains)",
+      "s": "nd",
+      "d": "Losing referring domains faster than you gain them is an early sign of falling rankings.",
+      "fix": "Check which links went missing and ask for them back, or replace them."
+     }
+    ]
+   },
+   {
+    "name": "Local SEO",
+    "icon": "pin",
+    "score": 54,
+    "checks": [
+     {
+      "n": "NAP consistency",
+      "s": "fail",
+      "d": "One phone number across your pages, and the same phone and postcode as your Business Profile.",
+      "fix": "Make NAP identical everywhere — on your site and every listing."
+     },
+     {
+      "n": "Reviews",
+      "s": "warn",
+      "d": "Your Google Business Profile's review count (Google ignores review stars a business marks up about itself).",
+      "fix": "Ask happy patients for Google reviews and respond to every one."
+     },
+     {
+      "n": "Local content (geo pages)",
+      "s": "warn",
+      "d": "No city/area landing pages.",
+      "fix": "Create locally-targeted pages using natural geo-keywords (\"dentist in Koramangala\")."
+     },
+     {
+      "n": "Local schema (NAP + geo)",
+      "s": "fail",
+      "d": "Not implemented.",
+      "fix": "Add LocalBusiness schema embedding your NAP and geo-coordinates."
+     }
+    ]
+   },
+   {
+    "name": "Analytics & Tracking",
+    "icon": "chart",
+    "score": 50,
+    "checks": [
+     {
+      "n": "Google Search Console connected",
+      "s": "pass",
+      "d": "Connected; impressions, clicks, CTR and position data flowing."
+     },
+     {
+      "n": "Google Analytics 4 connected",
+      "s": "warn",
+      "d": "GA4 is installed but not linked to Search Console.",
+      "fix": "Link GSC to GA4 so clicks and sessions can be analyzed together."
+     },
+     {
+      "n": "Conversion tracking",
+      "s": "fail",
+      "d": "No goals/conversions configured in GA4.",
+      "fix": "Set up conversion events (calls, form submits, bookings) to measure SEO's business impact."
+     },
+     {
+      "n": "Rank tracking",
+      "s": "warn",
+      "d": "Keyword positions aren't being monitored over time.",
+      "fix": "Track your top keywords' positions weekly to spot trends early."
+     }
+    ]
+   },
+   {
+    "name": "Penalties, Security & Migration",
+    "icon": "shield",
+    "score": 92,
+    "checks": [
+     {
+      "n": "Security issues",
+      "s": "pass",
+      "d": "HTTPS, security headers, and whether Google Web Risk lists the site for malware or phishing."
+     },
+     {
+      "n": "Redirect / migration health",
+      "s": "pass",
+      "d": "No lost pages or broken redirects from past changes."
+     }
+    ]
+   },
+   {
+    "name": "International SEO",
+    "icon": "globe",
+    "checks": [
+     {
+      "n": "hreflang tags",
+      "s": "nd",
+      "d": "Single region (India) — not needed yet."
+     },
+     {
+      "n": "URL structure for locales (ccTLD/subdomain/subfolder)",
+      "s": "nd",
+      "d": "Language versions should use one structure (country domains, subdomains or subfolders), never ?lang= parameters."
+     }
+    ]
+   },
+   {
+    "name": "Products & e-commerce",
+    "icon": "target",
+    "checks": [
+     {
+      "n": "Product schema present",
+      "s": "nd",
+      "d": "Product structured data lets Google and AI shopping answers read your catalogue.",
+      "fix": "Add Product JSON-LD to every product page."
+     },
+     {
+      "n": "Price & currency in schema",
+      "s": "nd",
+      "d": "Price and priceCurrency are what shopping surfaces compare on.",
+      "fix": "Add offers.price and offers.priceCurrency to your Product schema."
+     },
+     {
+      "n": "Availability / stock status",
+      "s": "nd",
+      "d": "Stock status decides whether your product is shown at all.",
+      "fix": "Add offers.availability (InStock / OutOfStock) and keep it accurate."
+     },
+     {
+      "n": "Product identifiers (SKU / GTIN / MPN)",
+      "s": "nd",
+      "d": "Identifiers let Google match your product across the web.",
+      "fix": "Add sku and, where you have one, gtin13 or mpn."
+     },
+     {
+      "n": "Brand in product schema",
+      "s": "nd",
+      "d": "Brand is a strong entity signal for product and AI answers.",
+      "fix": "Add a brand object with the manufacturer or your own brand name."
+     },
+     {
+      "n": "Product ratings & reviews",
+      "s": "nd",
+      "d": "Star ratings in results lift click-through substantially.",
+      "fix": "Add aggregateRating with real ratingValue and reviewCount."
+     },
+     {
+      "n": "Shipping details in schema",
+      "s": "nd",
+      "d": "Required for full merchant rich results since 2026.",
+      "fix": "Add offers.shippingDetails with rates and delivery times."
+     },
+     {
+      "n": "Return policy in schema",
+      "s": "nd",
+      "d": "Required for full merchant rich results since 2026.",
+      "fix": "Add offers.hasMerchantReturnPolicy with your real policy."
+     },
+     {
+      "n": "Product images in schema",
+      "s": "nd",
+      "d": "Images are what shopping and AI product answers show.",
+      "fix": "Add an image array with high-resolution product photos."
+     }
+    ]
+   }
+  ]
+ },
+ "aeo": {
+  "name": "AEO",
+  "title": "AEO audit — answer engines & AI Overviews",
+  "sub": "How well the site wins snippets, PAA and AI answers.",
+  "overall": 20,
+  "acc": "#EA580C",
+  "soft": "#FDEDE3",
+  "accd": "#C2410C",
+  "cats": [
+   {
+    "name": "Answer features — where you show up",
+    "icon": "message",
+    "score": 12,
+    "checks": [
+     {
+      "n": "Featured snippets owned",
+      "s": "fail",
+      "d": "Whether the featured snippet for your main query quotes your site.",
+      "fix": "Put a concise 40–60 word answer directly under a clear question heading so Google can lift it."
+     },
+     {
+      "n": "Cited in Google AI Overviews (SGE)",
+      "s": "fail",
+      "d": "Whether the AI Overview on Google's real results page for your main query links to your site.",
+      "fix": "Publish authoritative, well-structured answers with FAQ blocks so Google’s AI can source you."
+     },
+     {
+      "n": "People Also Ask (PAA) presence",
+      "s": "warn",
+      "d": "Whether any People Also Ask answer for your main query comes from your site.",
+      "fix": "Answer related follow-up questions as Q&A subheadings to capture more PAA slots."
+     },
+     {
+      "n": "Knowledge Panel / entity presence",
+      "s": "fail",
+      "d": "Whether a search for your brand shows a knowledge panel that links to your site.",
+      "fix": "Verify Google Business Profile and add Organization + sameAs markup linking your official profiles."
+     }
+    ]
+   },
+   {
+    "name": "Answer content & formatting",
+    "icon": "doc",
+    "score": 34,
+    "checks": [
+     {
+      "n": "Question-style headings",
+      "s": "warn",
+      "d": "Few pages phrase headings as the exact questions users ask.",
+      "fix": "Use the real question as an H2/H3 (e.g. “How much does a root canal cost?”)."
+     },
+     {
+      "n": "Direct answer near the top",
+      "s": "fail",
+      "d": "Answers are buried; no concise answer right under the heading.",
+      "fix": "Put a 2–3 sentence direct answer immediately after each question heading."
+     },
+     {
+      "n": "FAQ / Q&A sections present",
+      "s": "fail",
+      "d": "No FAQ or Q&A sections found on the site.",
+      "fix": "Add an FAQ section answering your top customer questions."
+     },
+     {
+      "n": "Complete, in-depth answers",
+      "s": "warn",
+      "d": "Several answers are thin (under 300 words).",
+      "fix": "Expand answers with examples and context beyond the snippet."
+     },
+     {
+      "n": "No hidden / script-only answers",
+      "s": "pass",
+      "d": "Answer text is in the HTML, not hidden or loaded by script Google can’t read."
+     },
+     {
+      "n": "Snippet-length answers under question headings",
+      "s": "nd",
+      "d": "Each question heading should be followed straight away by a 40–60-word answer or a list.",
+      "fix": "Open every question section with a direct 40–60-word answer, then expand below it."
+     },
+     {
+      "n": "Lists for steps and rankings",
+      "s": "nd",
+      "d": "Steps and \"best of\" answers written as real lists can be lifted as list snippets.",
+      "fix": "Write steps as <ol> and rankings or options as <ul>, not as paragraphs or styled divs."
+     },
+     {
+      "n": "People Also Ask questions answered on your site",
+      "s": "nd",
+      "d": "How many of the questions Google shows alongside your main query your headings answer.",
+      "fix": "Add a heading and a direct answer for each People Also Ask question you can answer well."
+     },
+     {
+      "n": "Jump links on long answers",
+      "s": "nd",
+      "d": "Long pages with a table of contents can get \"Jump to\" links straight to the answer.",
+      "fix": "Add a table of contents linking to an id on each H2 section."
+     },
+     {
+      "n": "Readable answers (plain language)",
+      "s": "nd",
+      "d": "Flesch reading ease of the paragraph text — plain answers are easier to quote and read aloud.",
+      "fix": "Shorten sentences to under 20 words, use common words, and define terms once."
+     }
+    ]
+   },
+   {
+    "name": "Schema for answers",
+    "icon": "code",
+    "score": 16,
+    "checks": [
+     {
+      "n": "FAQPage schema",
+      "s": "fail",
+      "d": "FAQ content should carry FAQPage markup; Bing and AI engines read it even where Google no longer shows the rich result.",
+      "fix": "Add FAQPage JSON-LD with real question-and-answer pairs."
+     },
+     {
+      "n": "QAPage / Question / Answer schema",
+      "s": "fail",
+      "d": "For pages where users post a question and answers (forums, communities). Not applicable otherwise.",
+      "fix": "Add QAPage schema on dedicated question pages (one main question + accepted answer)."
+     },
+     {
+      "n": "HowTo schema",
+      "s": "fail",
+      "d": "Step-by-step guides should carry HowTo markup. Not applicable to sites without how-to content.",
+      "fix": "Mark step-by-step guides with HowTo schema (each step as an item)."
+     },
+     {
+      "n": "Organization / LocalBusiness schema",
+      "s": "fail",
+      "d": "Missing.",
+      "fix": "Add Organization/LocalBusiness JSON-LD with name, NAP, logo and geo."
+     },
+     {
+      "n": "Article / BlogPosting schema",
+      "s": "warn",
+      "d": "Blog posts and articles should carry Article or BlogPosting markup.",
+      "fix": "Add Article/BlogPosting schema (headline, author, datePublished)."
+     },
+     {
+      "n": "Breadcrumb schema",
+      "s": "warn",
+      "d": "Breadcrumbs shown but not marked up.",
+      "fix": "Add BreadcrumbList schema."
+     },
+     {
+      "n": "sameAs entity links",
+      "s": "fail",
+      "d": "No sameAs links to your official profiles.",
+      "fix": "Add sameAs pointing to your Google Business, LinkedIn, and Wikipedia/Wikidata if available."
+     },
+     {
+      "n": "Speakable schema (voice)",
+      "s": "warn",
+      "d": "Google reads speakable only on news articles; not applicable to other sites.",
+      "fix": "Add Speakable to your key answer blocks so assistants can read them aloud."
+     },
+     {
+      "n": "Schema valid (Rich Results Test)",
+      "s": "fail",
+      "d": "Every JSON-LD block on the pages read parses, and carries the properties Google requires for its type.",
+      "fix": "After adding schema, validate every page with Google’s Rich Results Test and fix errors."
+     },
+     {
+      "n": "VideoObject schema on video content",
+      "s": "nd",
+      "d": "Embedded video needs VideoObject markup to show as a video result or key moments.",
+      "fix": "Add VideoObject JSON-LD with name, description, thumbnailUrl, uploadDate and contentUrl or embedUrl."
+     },
+     {
+      "n": "Article dates and author in schema",
+      "s": "nd",
+      "d": "Article markup should carry datePublished, dateModified and an author.",
+      "fix": "Add datePublished, dateModified and author (a Person with a url) to every Article node."
+     }
+    ]
+   },
+   {
+    "name": "Entities & semantics",
+    "icon": "target",
+    "score": 30,
+    "checks": [
+     {
+      "n": "Entity markup (Organization / Person)",
+      "s": "fail",
+      "d": "No entity markup for your business or team.",
+      "fix": "Add Organization/Person schema so Google links your brand into its Knowledge Graph."
+     },
+     {
+      "n": "sameAs to authoritative sources",
+      "s": "fail",
+      "d": "sameAs should point at reference sources (Wikipedia, Wikidata, Crunchbase, Knowledge Graph), not only social profiles.",
+      "fix": "Add sameAs links connecting your site to trusted entity sources."
+     },
+     {
+      "n": "Topic comprehensiveness (semantic)",
+      "s": "warn",
+      "d": "Pages cover the term but miss related subtopics and synonyms.",
+      "fix": "Cover the whole topic — related questions, synonyms, context — so BERT/MUM see strong relevance."
+     },
+     {
+      "n": "Organization details complete (logo, url, contact)",
+      "s": "nd",
+      "d": "Organization markup with name, url, logo, sameAs and contact details is what a knowledge panel is built from.",
+      "fix": "Fill in logo, url, sameAs and contactPoint (or telephone and address) on your Organization schema."
+     }
+    ]
+   },
+   {
+    "name": "Authority & E-E-A-T",
+    "icon": "award",
+    "score": 38,
+    "checks": [
+     {
+      "n": "Expert authorship & bios",
+      "s": "fail",
+      "d": "Articles should name an author backed by author/Person schema or an author page.",
+      "fix": "Add author bylines, bios and credentials — vital for health (YMYL) answers."
+     },
+     {
+      "n": "Citations to credible sources",
+      "s": "warn",
+      "d": "Few citations to reputable sources.",
+      "fix": "Cite authoritative sources in your answers to build trust."
+     },
+     {
+      "n": "No thin / spun / auto content",
+      "s": "warn",
+      "d": "6 thin pages detected.",
+      "fix": "Expand or remove thin pages; keep content first-hand and genuinely useful."
+     }
+    ]
+   },
+   {
+    "name": "Freshness",
+    "icon": "refresh",
+    "score": 70,
+    "checks": [
+     {
+      "n": "Content up-to-date",
+      "s": "warn",
+      "d": "9 pages haven’t been updated in 18+ months.",
+      "fix": "Refresh answers that need current info — Google boosts freshness for time-sensitive queries."
+     },
+     {
+      "n": "Honest lastmod dates",
+      "s": "pass",
+      "d": "Update dates reflect real changes (no fake freshness)."
+     }
+    ]
+   },
+   {
+    "name": "Page experience",
+    "icon": "gauge",
+    "score": 46,
+    "checks": [
+     {
+      "n": "Core Web Vitals",
+      "s": "fail",
+      "d": "LCP 3.4s on mobile (target under 2.5s).",
+      "fix": "Compress images, preload fonts, use a CDN, and reduce JavaScript."
+     },
+     {
+      "n": "Mobile-first / responsive",
+      "s": "pass",
+      "d": "Same content on mobile and desktop; passes Mobile-Friendly."
+     },
+     {
+      "n": "HTTPS",
+      "s": "pass",
+      "d": "All pages served over HTTPS."
+     }
+    ]
+   },
+   {
+    "name": "Crawl & technical",
+    "icon": "search",
+    "score": 52,
+    "checks": [
+     {
+      "n": "Answer pages crawlable",
+      "s": "warn",
+      "d": "robots.txt blocks /assets/ — Google needs CSS/JS to render answers.",
+      "fix": "Allow crawling of answer pages and their CSS/JS."
+     },
+     {
+      "n": "Canonical tags correct",
+      "s": "warn",
+      "d": "12 pages missing canonical tags.",
+      "fix": "Add canonical tags so duplicate answers consolidate their signals."
+     },
+     {
+      "n": "Sitemap includes answer pages",
+      "s": "fail",
+      "d": "Every FAQ or question-led page found in the crawl should be listed in the sitemap.",
+      "fix": "Submit a sitemap listing your answer and FAQ pages."
+     },
+     {
+      "n": "Snippets allowed (no nosnippet / max-snippet limits)",
+      "s": "nd",
+      "d": "nosnippet or a short max-snippet stops Google quoting you in featured snippets and AI Overviews.",
+      "fix": "Remove nosnippet and any max-snippet limit under 160 from robots meta tags and X-Robots-Tag headers."
+     }
+    ]
+   },
+   {
+    "name": "Local AEO",
+    "icon": "pin",
+    "score": 48,
+    "checks": [
+     {
+      "n": "LocalBusiness schema (geo)",
+      "s": "fail",
+      "d": "Missing.",
+      "fix": "Add LocalBusiness schema with address and geo-coordinates."
+     },
+     {
+      "n": "Local reviews",
+      "s": "warn",
+      "d": "Your Google Business Profile's review count (Google ignores review stars a business marks up about itself).",
+      "fix": "Encourage Google reviews — they feed local prominence and answer ranking."
+     },
+     {
+      "n": "NAP consistency / citations",
+      "s": "fail",
+      "d": "One phone number across your pages, and the same phone and postcode as your Business Profile.",
+      "fix": "Make NAP identical everywhere and add consistent local citations."
+     },
+     {
+      "n": "Local Q&A / landing pages",
+      "s": "warn",
+      "d": "No local question content.",
+      "fix": "Answer local queries (“dentist in Koramangala”) on dedicated local pages."
+     }
+    ]
+   },
+   {
+    "name": "International AEO",
+    "icon": "globe",
+    "checks": [
+     {
+      "n": "hreflang annotations",
+      "s": "nd",
+      "d": "Single region (India) — not needed yet."
+     },
+     {
+      "n": "x-default fallback",
+      "s": "nd",
+      "d": "Not applicable for a single-language site."
+     },
+     {
+      "n": "Localized content per locale",
+      "s": "nd",
+      "d": "Each localized page should really be in the language its hreflang entry claims."
+     }
+    ]
+   },
+   {
+    "name": "Measurement & monitoring",
+    "icon": "chart",
+    "score": 44,
+    "checks": [
+     {
+      "n": "Search Console connected",
+      "s": "pass",
+      "d": "Connected — can track snippet and PAA impressions per query."
+     },
+     {
+      "n": "GA4 connected",
+      "s": "warn",
+      "d": "Installed but not linked to Search Console.",
+      "fix": "Link GA4 to GSC and track CTR and dwell time on answer pages."
+     },
+     {
+      "n": "Rank tracking for snippets / questions",
+      "s": "warn",
+      "d": "How you rank for the question-style searches in Search Console (who / what / how / why ...).",
+      "fix": "Track your target questions and featured-snippet presence week over week."
+     }
+    ]
+   }
+  ]
+ },
+ "geo": {
+  "name": "GEO",
+  "title": "GEO audit — local & geo-targeting",
+  "sub": "Local visibility: relevance, distance, prominence.",
+  "overall": 46,
+  "acc": "#C026D3",
+  "soft": "#F9E7FB",
+  "accd": "#A21CAF",
+  "cats": [
+   {
+    "name": "Business Profile & local pack",
+    "icon": "pin",
+    "checks": [
+     {
+      "n": "Google Business Profile found",
+      "s": "nd",
+      "d": "The Google Business Profile for your business, found in Google Maps results and linked to your site.",
+      "fix": "Claim or create your profile at business.google.com and set your website on it."
+     },
+     {
+      "n": "Local pack ranking",
+      "s": "nd",
+      "d": "Where your Business Profile sits in Google's local results for your main query and location.",
+      "fix": "Complete every profile field, choose the right primary category, earn reviews and add photos weekly."
+     }
+    ]
+   },
+   {
+    "name": "Reviews",
+    "icon": "star",
+    "score": 48,
+    "checks": [
+     {
+      "n": "Review volume",
+      "s": "warn",
+      "d": "How many Google reviews your Business Profile has — one of the strongest local-pack signals.",
+      "fix": "Run a review-generation campaign; ask happy patients to review you."
+     },
+     {
+      "n": "Average rating",
+      "s": "pass",
+      "d": "Your Business Profile's average star rating on Google."
+     }
+    ]
+   },
+   {
+    "name": "NAP & citations",
+    "icon": "id",
+    "score": 34,
+    "checks": [
+     {
+      "n": "NAP consistency (site and Business Profile)",
+      "s": "fail",
+      "d": "One phone number across your pages, and the same phone and postcode as your Business Profile.",
+      "fix": "Make NAP exactly identical everywhere — same format, no variations."
+     },
+     {
+      "n": "NAP in crawlable text on site",
+      "s": "warn",
+      "d": "Phone and address written in page text that engines can read — not only in an image, map or schema.",
+      "fix": "Put NAP in crawlable text (header, footer, or contact page)."
+     }
+    ]
+   },
+   {
+    "name": "Local schema & structured data",
+    "icon": "code",
+    "score": 20,
+    "checks": [
+     {
+      "n": "LocalBusiness schema",
+      "s": "fail",
+      "d": "LocalBusiness markup, or a subtype such as Dentist, Plumber or Restaurant.",
+      "fix": "Add LocalBusiness JSON-LD with name, address, geo and opening hours."
+     },
+     {
+      "n": "LocalBusiness details complete (address, phone, hours, geo)",
+      "s": "nd",
+      "d": "LocalBusiness markup with address, telephone, opening hours, geo, url and image.",
+      "fix": "Add the missing properties to your LocalBusiness JSON-LD, matching your Business Profile."
+     },
+     {
+      "n": "GeoCoordinates",
+      "s": "fail",
+      "d": "Latitude and longitude on your LocalBusiness markup.",
+      "fix": "Add GeoCoordinates (lat/long) to your LocalBusiness schema."
+     },
+     {
+      "n": "PostalAddress markup",
+      "s": "fail",
+      "d": "A complete PostalAddress: street, locality, postcode and country.",
+      "fix": "Include full PostalAddress fields (street, city, region, postal code, country)."
+     },
+     {
+      "n": "Service-area (areaServed) markup",
+      "s": "warn",
+      "d": "Businesses that travel to customers should declare areaServed; optional when you show a street address.",
+      "fix": "Add areaServed to signal the neighborhoods/areas you serve."
+     },
+     {
+      "n": "Schema valid (Rich Results Test)",
+      "s": "fail",
+      "d": "Every JSON-LD block on the pages read parses, and carries the properties Google requires for its type.",
+      "fix": "After adding schema, validate every page with Google’s Rich Results Test."
+     }
+    ]
+   },
+   {
+    "name": "On-page local signals (relevance)",
+    "icon": "doc",
+    "score": 46,
+    "checks": [
+     {
+      "n": "Location in title & meta",
+      "s": "warn",
+      "d": "Home and key page titles have no city.",
+      "fix": "Include city/area in local page titles and meta descriptions."
+     },
+     {
+      "n": "Local keywords in content",
+      "s": "warn",
+      "d": "How many of your pages mention your city in their text, home page included.",
+      "fix": "Use geo terms (city, area, \"near me\") naturally in headings and copy."
+     },
+     {
+      "n": "Dedicated location page",
+      "s": "warn",
+      "d": "A location or contact page with your address and an embedded Google Map.",
+      "fix": "Create a location page with address, map embed, service area and photos."
+     },
+     {
+      "n": "Service / service-area pages",
+      "s": "warn",
+      "d": "A page for each main service and each area you serve.",
+      "fix": "Create pages for key services and the areas you serve."
+     },
+     {
+      "n": "Local content (blog / FAQs)",
+      "s": "warn",
+      "d": "Blog posts or FAQ pages that talk about your area.",
+      "fix": "Publish local FAQs, guides and news with geographic context."
+     }
+    ]
+   },
+   {
+    "name": "Mobile, speed & technical",
+    "icon": "device",
+    "score": 54,
+    "checks": [
+     {
+      "n": "Mobile-friendly / responsive",
+      "s": "pass",
+      "d": "Responsive design; passes the Mobile-Friendly test."
+     },
+     {
+      "n": "Core Web Vitals (mobile)",
+      "s": "fail",
+      "d": "LCP 3.4s on mobile (target under 2.5s).",
+      "fix": "Compress images, preload fonts, use a CDN — most local searches are on mobile."
+     },
+     {
+      "n": "Click-to-call button",
+      "s": "warn",
+      "d": "No tap-to-call button on mobile.",
+      "fix": "Add a prominent click-to-call button for mobile local searchers."
+     },
+     {
+      "n": "Not relying on geotags / IP",
+      "s": "pass",
+      "d": "Correctly not using geo meta tags or IP for targeting — Google ignores those."
+     }
+    ]
+   },
+   {
+    "name": "Multi-location & compliance",
+    "icon": "shield",
+    "score": 60,
+    "checks": [
+     {
+      "n": "Service-area handled correctly",
+      "s": "pass",
+      "d": "Whether you show a street address, declare service areas, or both — so engines know where you operate."
+     },
+     {
+      "n": "Location-data privacy (GDPR/CCPA)",
+      "s": "warn",
+      "d": "A linked privacy policy and a cookie/consent notice.",
+      "fix": "Disclose location/IP use and use opt-in for browser geolocation."
+     },
+     {
+      "n": "Accessibility (WCAG) on local pages",
+      "s": "warn",
+      "d": "Local pages aren’t checked for accessibility.",
+      "fix": "Ensure local pages meet WCAG — also a legal requirement in some regions."
+     }
+    ]
+   },
+   {
+    "name": "National & international targeting",
+    "icon": "globe",
+    "checks": [
+     {
+      "n": "ccTLD / subfolder structure",
+      "s": "nd",
+      "d": "Language versions should use one structure (country domains, subdomains or subfolders), never ?lang= parameters."
+     },
+     {
+      "n": "hreflang + x-default",
+      "s": "nd",
+      "d": "hreflang annotations that return-link, with an x-default fallback."
+     }
+    ]
+   }
+  ]
+ },
+ "ai": {
+  "name": "AI Search",
+  "title": "AI Search audit — generative engines",
+  "sub": "Cited by ChatGPT, Perplexity, Claude, Copilot & Gemini.",
+  "overall": 26,
+  "acc": "#0D9488",
+  "soft": "#DFF4F1",
+  "accd": "#0F766E",
+  "cats": [
+   {
+    "name": "AI crawler access",
+    "icon": "robot",
+    "score": 55,
+    "checks": [
+     {
+      "n": "Googlebot allowed",
+      "s": "pass",
+      "d": "Googlebot can crawl — the baseline for Gemini and AI Overviews."
+     },
+     {
+      "n": "OAI-SearchBot allowed (ChatGPT)",
+      "s": "warn",
+      "d": "Not explicitly allowed in robots.txt.",
+      "fix": "Allow OAI-SearchBot so your pages can appear in ChatGPT Search answers."
+     },
+     {
+      "n": "GPTBot allowed (OpenAI)",
+      "s": "warn",
+      "d": "Unspecified in robots.txt.",
+      "fix": "Decide on GPTBot (training crawler) — allowing it helps OpenAI understand your content."
+     },
+     {
+      "n": "Claude-SearchBot allowed",
+      "s": "warn",
+      "d": "Not allowed — you won’t appear in Claude’s answers.",
+      "fix": "Allow ClaudeBot and Claude-SearchBot in robots.txt."
+     },
+     {
+      "n": "PerplexityBot allowed",
+      "s": "pass",
+      "d": "PerplexityBot can crawl your site."
+     },
+     {
+      "n": "Bingbot allowed (Copilot / Grok)",
+      "s": "pass",
+      "d": "Bingbot is allowed — it powers Copilot and Grok search."
+     },
+     {
+      "n": "No accidental AI-bot blocks",
+      "s": "warn",
+      "d": "Broad Disallow rules may catch AI crawlers.",
+      "fix": "Review robots.txt so you don’t block AI bots by accident."
+     }
+    ]
+   },
+   {
+    "name": "Retrievability & LLM formatting",
+    "icon": "doc",
+    "score": 42,
+    "checks": [
+     {
+      "n": "Content in HTML (not JS-only)",
+      "s": "pass",
+      "d": "Key content is server-rendered and readable without running JavaScript."
+     },
+     {
+      "n": "Chunkable structure",
+      "s": "warn",
+      "d": "Long unbroken paragraphs and few headings.",
+      "fix": "Use clear headings and short paragraphs so LLMs can lift clean chunks."
+     },
+     {
+      "n": "Answer-first / summary on top",
+      "s": "fail",
+      "d": "Pages don’t lead with a direct answer or summary.",
+      "fix": "Put the key answer or summary in the first lines of the page."
+     },
+     {
+      "n": "FAQ / Q&A blocks",
+      "s": "fail",
+      "d": "No FAQ or Q&A blocks found.",
+      "fix": "Add Q&A blocks with concise, complete answers."
+     },
+     {
+      "n": "Tables for comparisons / data",
+      "s": "warn",
+      "d": "Comparisons are written as prose.",
+      "fix": "Use HTML tables — LLMs paraphrase them well in answers."
+     },
+     {
+      "n": "Self-contained context per page",
+      "s": "warn",
+      "d": "Some pages rely on other pages for context.",
+      "fix": "Make each answer page self-contained so a model has enough context."
+     },
+     {
+      "n": "Descriptive internal linking",
+      "s": "warn",
+      "d": "Thin internal linking between related pages.",
+      "fix": "Interlink related pages with descriptive anchors to build topical authority."
+     }
+    ]
+   },
+   {
+    "name": "Schema & entity readiness",
+    "icon": "code",
+    "score": 24,
+    "checks": [
+     {
+      "n": "JSON-LD schema present",
+      "s": "fail",
+      "d": "No structured data on the site.",
+      "fix": "Add JSON-LD (Organization, Article, FAQPage) so engines parse your content."
+     },
+     {
+      "n": "Organization / Person schema",
+      "s": "fail",
+      "d": "No entity markup for the business or authors.",
+      "fix": "Add Organization and Person (author) schema."
+     },
+     {
+      "n": "sameAs links",
+      "s": "fail",
+      "d": "No sameAs links to official profiles.",
+      "fix": "Add sameAs pointing to your social and business profiles."
+     },
+     {
+      "n": "Wikipedia / Wikidata presence",
+      "s": "fail",
+      "d": "No Wikipedia or Wikidata entity.",
+      "fix": "If notable, create/claim Wikipedia and Wikidata entries — AI cites them heavily."
+     },
+     {
+      "n": "Knowledge Panel / Business Profile",
+      "s": "warn",
+      "d": "Business Profile claimed but not linked as an entity.",
+      "fix": "Complete your Business Profile and connect it via sameAs."
+     },
+     {
+      "n": "Clear entity references on page",
+      "s": "warn",
+      "d": "Brand and author names aren’t stated consistently.",
+      "fix": "State the organization and author clearly on key pages."
+     },
+     {
+      "n": "Schema valid (Rich Results Test)",
+      "s": "fail",
+      "d": "Every JSON-LD block on the pages read parses, and carries the properties Google requires for its type.",
+      "fix": "Validate all schema with Google’s Rich Results Test and fix errors."
+     }
+    ]
+   },
+   {
+    "name": "Authority & trust (for citation)",
+    "icon": "award",
+    "score": 40,
+    "checks": [
+     {
+      "n": "First-hand expertise / author bios",
+      "s": "fail",
+      "d": "No named authors or credentials.",
+      "fix": "Add author bylines, bios and credentials — critical for health topics."
+     },
+     {
+      "n": "Cites credible sources (outbound)",
+      "s": "warn",
+      "d": "Few outbound citations.",
+      "fix": "Cite reputable sources — AI trusts well-supported claims."
+     }
+    ]
+   },
+   {
+    "name": "Freshness",
+    "icon": "refresh",
+    "score": 45,
+    "checks": [
+     {
+      "n": "Content recently updated",
+      "s": "warn",
+      "d": "9 pages not updated in 18+ months.",
+      "fix": "Refresh time-sensitive pages — AI prefers to cite the latest."
+     },
+     {
+      "n": "lastmod in sitemap",
+      "s": "warn",
+      "d": "Sitemap is missing lastmod dates.",
+      "fix": "Add accurate lastmod dates to your sitemap."
+     },
+     {
+      "n": "Honest freshness (no fake dates)",
+      "s": "pass",
+      "d": "Update dates reflect real content changes."
+     }
+    ]
+   },
+   {
+    "name": "Visibility per engine",
+    "icon": "message",
+    "score": 12,
+    "checks": [
+     {
+      "n": "Cited in ChatGPT Search",
+      "s": "fail",
+      "d": "Not cited for your tracked questions.",
+      "fix": "Improve schema, answer content and authority so ChatGPT sources you."
+     },
+     {
+      "n": "Cited in Perplexity",
+      "s": "fail",
+      "d": "Not appearing in Perplexity citations.",
+      "fix": "Stay crawlable and become authoritative for these queries."
+     },
+     {
+      "n": "Cited in Google AI Overviews",
+      "s": "warn",
+      "d": "Whether the AI Overview on Google's real results page for your main query links to your site.",
+      "fix": "Add FAQ/answer content to win more AI Overview citations."
+     },
+     {
+      "n": "Cited in Claude",
+      "s": "fail",
+      "d": "Not appearing in Claude answers.",
+      "fix": "Allow Claude-SearchBot and strengthen entity/schema signals."
+     }
+    ]
+   },
+   {
+    "name": "Technical foundation",
+    "icon": "search",
+    "score": 52,
+    "checks": [
+     {
+      "n": "Sitemap submitted",
+      "s": "warn",
+      "d": "No XML sitemap submitted.",
+      "fix": "Submit a sitemap so AI crawlers discover your pages."
+     },
+     {
+      "n": "Canonical tags",
+      "s": "warn",
+      "d": "Some pages missing canonical tags.",
+      "fix": "Add canonical tags — AI systems use canonical URLs."
+     },
+     {
+      "n": "Core Web Vitals / mobile",
+      "s": "fail",
+      "d": "LCP 3.4s on mobile.",
+      "fix": "Improve speed and mobile UX; poor UX can hide content from AI."
+     },
+     {
+      "n": "Duplicate content consolidated",
+      "s": "pass",
+      "d": "No major duplicate-content issues."
+     },
+     {
+      "n": "hreflang (multi-region)",
+      "s": "na",
+      "d": "Single region — not needed yet."
+     }
+    ]
+   }
+  ]
+ }
+}
