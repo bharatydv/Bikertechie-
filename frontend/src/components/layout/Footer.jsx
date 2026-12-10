@@ -57,7 +57,7 @@ export const Footer = () => {
               <motion.img 
                 src={LOGO_URL} 
                 alt="BikerTechie" 
-                className="h-12 relative z-10 drop-shadow-[0_0_15px_rgba(124,58,237,0.4)]"
+                className="logo-mark h-12 relative z-10 drop-shadow-[0_0_15px_rgba(124,58,237,0.4)]"
                 whileHover={{ 
                   scale: 1.1,
                   filter: "drop-shadow(0 0 25px rgba(124, 58, 237, 0.7))"
@@ -78,7 +78,7 @@ export const Footer = () => {
             <img 
               src={GCP_BADGE} 
               alt="Google Cloud Partner" 
-              className="h-9 bg-white p-1 rounded mb-4"
+              className="h-9 bg-white p-1 rounded mb-4 theme-fixed"
             />
 
             {/* Social */}
@@ -181,7 +181,7 @@ export const Footer = () => {
 
             <motion.button
               onClick={() => navigate('/contact')}
-              className="px-4 py-2 text-sm rounded-lg bg-gradient-to-r from-violet-500 to-cyan-500 text-white w-full"
+              className="px-4 py-2 text-sm rounded-lg bg-gradient-to-r from-violet-500 to-cyan-500 text-white w-full theme-fixed"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

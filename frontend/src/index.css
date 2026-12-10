@@ -21,6 +21,21 @@
   --border-default: rgba(255, 255, 255, 0.1);
   --border-active: rgba(124, 58, 237, 0.3);
   --glow-violet: rgba(124, 58, 237, 0.5);
+  color-scheme: dark;
+}
+
+/* Light theme — toggled by the navbar, see src/hooks/useTheme.js and the
+   palette swap in tailwind.config.js. */
+html.light {
+  --bg-default: #f8fafc;
+  --bg-secondary: #e2e8f0;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-default: rgba(15, 23, 42, 0.1);
+  --glow-violet: rgba(124, 58, 237, 0.3);
+  color-scheme: light;
 }
 
 * {
@@ -76,7 +91,7 @@ code {
 }
 
 @layer base {
-  :root {
+  :root, .theme-fixed {
     --background: 222 47% 3%;
     --foreground: 210 40% 98%;
     --card: 222 47% 6%;
@@ -97,6 +112,29 @@ code {
     --input: 217 33% 17%;
     --ring: 263 70% 58%;
     --radius: 0.5rem;
+  }
+
+  html.light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+  }
+
+  /* Keeps dark-theme colours inside: text on gradient buttons, logo plates. */
+  .theme-fixed {
+    color: hsl(var(--foreground));
   }
 }
 
@@ -276,4 +314,39 @@ input:focus, textarea:focus, select:focus {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
   background-size: 200% 100%;
   animation: shimmer 2s infinite;
+}
+
+/* ── Light theme overrides for the hand-written classes above ── */
+html.light .glass {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html.light .glass-dark {
+  background: rgba(248, 250, 252, 0.85);
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+html.light .gradient-text {
+  background-image: linear-gradient(135deg, #7c3aed 0%, #0891b2 100%);
+}
+
+html.light .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+html.light .shimmer {
+  background-image: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.06), transparent);
+}
+
+html.light .card-hover:hover {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* The logo artwork sits on a solid black square; on a light page, round it
+   into a badge instead of showing a hard-edged black box. */
+html.light .logo-mark {
+  border-radius: 0.6rem;
 }

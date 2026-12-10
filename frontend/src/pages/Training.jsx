@@ -283,7 +283,7 @@ export const Training = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24" data-testid="training-page">
+    <div className="min-h-screen bg-page pt-24" data-testid="training-page">
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden" data-testid="training-hero">
         <div className="absolute inset-0">
@@ -657,7 +657,7 @@ export const Training = () => {
                   <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-12 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full h-12 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium flex items-center justify-center gap-2 disabled:opacity-50 theme-fixed"
                     data-testid="enrollment-submit"
                     whileHover={{ scale: 1.01, boxShadow: '0 0 30px rgba(124, 58, 237, 0.5)' }}
                     whileTap={{ scale: 0.99 }}

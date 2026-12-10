@@ -57,7 +57,7 @@ export const CaseStudies = () => {
   const activeCase = CASE_STUDIES_DATA.find(c => c.id === activeCaseId);
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 text-white" data-testid="case-studies-page">
+    <div className="min-h-screen bg-page pt-24 text-white" data-testid="case-studies-page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         
         {/* Title */}
@@ -154,7 +154,7 @@ export const CaseStudies = () => {
               </div>
               <motion.a
                 href="/contact"
-                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold shadow-lg shadow-violet-500/20"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold shadow-lg shadow-violet-500/20 theme-fixed text-white"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >

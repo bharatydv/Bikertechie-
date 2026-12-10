@@ -108,7 +108,7 @@ export const AiPromptsPanel = ({ report, location, initial }) => {
         <button
           type="submit"
           disabled={state.loading || !topic.trim()}
-          className="bg-gradient-to-r from-violet-600 to-blue-600 disabled:opacity-50 text-white text-sm font-semibold rounded-lg px-5 py-2 inline-flex items-center justify-center gap-2"
+          className="bg-gradient-to-r from-violet-600 to-blue-600 disabled:opacity-50 text-white text-sm font-semibold rounded-lg px-5 py-2 inline-flex items-center justify-center gap-2 theme-fixed"
         >
           {state.loading ? <Loader2 size={15} className="animate-spin" /> : <Search size={15} />}
           {state.loading ? 'Searching AI answers' : 'Find AI questions'}
@@ -131,7 +131,7 @@ export const AiPromptsPanel = ({ report, location, initial }) => {
               [`Cite ${report.domain}`, `${data.cited_count} / ${data.items.length}`, data.cited_count ? 'of the top questions' : 'not cited yet'],
               ['Market', data.location_name, data.platform ? PLATFORM_LABELS[data.platform] : 'All AI tools'],
             ].map(([label, value, hint]) => (
-              <div key={label} className="bg-[#0b1120] px-5 py-4">
+              <div key={label} className="bg-panel px-5 py-4">
                 <div className="text-[11px] uppercase tracking-wider text-slate-400">{label}</div>
                 <div className="text-xl font-bold text-white mt-1 tabular-nums" style={{ fontFamily: 'Outfit, sans-serif' }}>{value}</div>
                 <div className="text-[11px] text-slate-500 mt-0.5">{hint}</div>

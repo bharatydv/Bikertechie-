@@ -67,7 +67,7 @@ export const WhatsAppButton = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="w-80 rounded-2xl overflow-hidden shadow-2xl"
+            className="w-80 rounded-2xl overflow-hidden shadow-2xl theme-fixed"
             style={{
               background: 'linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%)',
               border: '1px solid rgba(255,255,255,0.08)',
@@ -157,7 +157,7 @@ export const WhatsAppButton = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
             transition={{ duration: 0.35 }}
-            className="px-4 py-2 rounded-full text-sm font-semibold text-white shadow-lg"
+            className="px-4 py-2 rounded-full text-sm font-semibold text-white shadow-lg theme-fixed"
             style={{
               background: 'linear-gradient(90deg, #0f0f0f, #1a1a2e)',
               border: '1px solid rgba(255,255,255,0.1)',
@@ -173,7 +173,7 @@ export const WhatsAppButton = () => {
           onClick={() => setIsOpen((v) => !v)}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          className="relative rounded-2xl flex items-center justify-center cursor-pointer"
+          className="relative rounded-2xl flex items-center justify-center cursor-pointer theme-fixed"
           style={{
             width: '72px',
             height: '72px',

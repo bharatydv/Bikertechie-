@@ -83,7 +83,7 @@ export const Playground = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 text-white" data-testid="playground-page">
+    <div className="min-h-screen bg-page pt-24 text-white" data-testid="playground-page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         
         {/* Title */}
@@ -293,7 +293,7 @@ export const Playground = () => {
               </div>
               <motion.a
                 href="/contact"
-                className="px-5 py-3 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold flex items-center gap-1 shadow-lg shadow-violet-500/20"
+                className="px-5 py-3 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold flex items-center gap-1 shadow-lg shadow-violet-500/20 theme-fixed text-white"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
               >

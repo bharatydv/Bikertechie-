@@ -34,8 +34,8 @@ const Venn = ({ a, b, shared, nameA, nameB }) => {
   return (
     <svg viewBox="0 0 340 210" className="w-full max-w-[420px] mx-auto" role="img"
       aria-label={`${a} keywords only on ${nameA}, ${shared} shared, ${b} only on ${nameB}`}>
-      <circle cx={ax} cy={105} r={rA} fill={SERIES.a} fillOpacity="0.28" stroke="#0f172a" strokeWidth="2" />
-      <circle cx={bx} cy={105} r={rB} fill={SERIES.b} fillOpacity="0.28" stroke="#0f172a" strokeWidth="2" />
+      <circle cx={ax} cy={105} r={rA} fill={SERIES.a} fillOpacity="0.28" className="stroke-slate-900" strokeWidth="2" />
+      <circle cx={bx} cy={105} r={rB} fill={SERIES.b} fillOpacity="0.28" className="stroke-slate-900" strokeWidth="2" />
       <circle cx={ax} cy={105} r={rA} fill="none" stroke={SERIES.a} strokeWidth="1.5" />
       <circle cx={bx} cy={105} r={rB} fill="none" stroke={SERIES.b} strokeWidth="1.5" />
       <text x={xOnlyA} y={110} textAnchor="middle" className="fill-white" style={{ font: '600 22px Outfit, sans-serif' }}>{a}</text>

@@ -64,7 +64,7 @@ const AnimatedRoutes = () => {
 
 function App() {
   return (
-    <div className="App min-h-screen bg-[#030712]">
+    <div className="App min-h-screen bg-page">
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
@@ -81,9 +81,9 @@ function App() {
         richColors 
         toastOptions={{
           style: {
-            background: '#1e293b',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            color: '#f8fafc',
+            background: 'rgb(var(--c-slate-800))',
+            border: '1px solid rgb(var(--c-white) / 0.1)',
+            color: 'rgb(var(--c-slate-50))',
           },
         }}
       />

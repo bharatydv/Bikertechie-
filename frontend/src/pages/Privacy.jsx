@@ -47,7 +47,7 @@ export const Privacy = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 text-white" data-testid="privacy-page">
+    <div className="min-h-screen bg-page pt-24 text-white" data-testid="privacy-page">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {/* Header */}

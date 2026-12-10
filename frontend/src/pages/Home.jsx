@@ -102,7 +102,7 @@ export const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712]" data-testid="home-page">
+    <div className="min-h-screen bg-page" data-testid="home-page">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center overflow-hidden" data-testid="hero-section">
         {/* Animated Background */}
@@ -219,7 +219,7 @@ export const Home = () => {
                 href="/contact"
                 onClick={(e) => handleNavClick(e, '/contact')}
                 data-testid="hero-cta-consultation"
-                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium transition-all"
+                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium transition-all theme-fixed"
                 whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(124, 58, 237, 0.5)' }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -247,7 +247,7 @@ export const Home = () => {
               <motion.img 
                 src={GCP_BADGE} 
                 alt="Google Cloud Partner" 
-                className="h-14 w-auto rounded-lg bg-white p-2"
+                className="h-14 w-auto rounded-lg bg-white p-2 theme-fixed"
                 data-testid="hero-gcp-badge"
                 whileHover={{ scale: 1.05 }}
               />
@@ -271,7 +271,7 @@ export const Home = () => {
             <motion.img 
               src={GCP_BADGE} 
               alt="Google Cloud Partner" 
-              className="h-20 w-auto rounded-xl bg-white p-3 shadow-lg"
+              className="h-20 w-auto rounded-xl bg-white p-3 shadow-lg theme-fixed"
               whileHover={{ scale: 1.05, rotate: 2 }}
             />
             <div className="text-center md:text-left">
@@ -349,7 +349,7 @@ export const Home = () => {
                 <motion.a
                   href="/training"
                   onClick={(e) => handleNavClick(e, '/training')}
-                  className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-medium transition-all"
+                  className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-medium transition-all theme-fixed"
                   whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(6, 182, 212, 0.5)' }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -466,7 +466,7 @@ export const Home = () => {
       <motion.a
         href="/services"
         onClick={(e) => handleNavClick(e, '/services')}
-        className="inline-flex items-center gap-3 h-14 px-10 rounded-full bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-600 text-white font-bold text-base transition-all shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_40px_rgba(124,58,237,0.6)]"
+        className="inline-flex items-center gap-3 h-14 px-10 rounded-full bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-600 text-white font-bold text-base transition-all shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_40px_rgba(124,58,237,0.6)] theme-fixed"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >

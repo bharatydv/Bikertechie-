@@ -109,7 +109,7 @@ const SuccessModal = ({ onClose }) => {
           transition={{ type: 'spring', stiffness: 400, damping: 22 }}
           style={{
             position: 'relative',
-            background: '#0f172a',
+            background: 'rgb(var(--c-slate-900))',
             border: '1px solid rgba(139,92,246,0.35)',
             borderRadius: 24,
             padding: '44px 56px',
@@ -143,16 +143,16 @@ const SuccessModal = ({ onClose }) => {
             </svg>
           </div>
 
-          <h3 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>
+          <h3 style={{ color: 'rgb(var(--c-white))', fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>
             Message Sent! 🎉
           </h3>
-          <p style={{ color: '#94a3b8', fontSize: 14, margin: '0 0 24px' }}>
+          <p style={{ color: 'rgb(var(--c-slate-400))', fontSize: 14, margin: '0 0 24px' }}>
             We'll get back to you within 12 hours.
           </p>
 
           {/* Timer bar */}
           <div style={{
-            background: 'rgba(255,255,255,0.08)',
+            background: 'rgb(var(--c-white) / 0.08)',
             borderRadius: 99, height: 4, width: 200, margin: '0 auto',
             overflow: 'hidden',
           }}>
@@ -257,7 +257,7 @@ const CustomForm = () => {
             name="entry.304773984"
             required
             placeholder="Your full name"
-            className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-white focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 outline-none"
+            className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-white focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 outline-none"
           />
         </div>
 
@@ -267,13 +267,13 @@ const CustomForm = () => {
             name="entry.1989462799"
             required
             placeholder="you@email.com"
-            className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-white"
+            className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-white"
           />
           <input
             type="text"
             name="entry.763954752"
             placeholder="+91 XXXXX XXXXX"
-            className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-white"
+            className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-white"
           />
         </div>
 
@@ -287,8 +287,8 @@ const CustomForm = () => {
                   selectedService === service.id
                     ? 'bg-violet-500/10 border-violet-500/50 text-white'
                     : serviceError
-                    ? 'bg-[#030712] border-red-500/50 text-slate-400'
-                    : 'bg-[#030712] border-slate-800 text-slate-400'
+                    ? 'bg-page border-red-500/50 text-slate-400'
+                    : 'bg-page border-slate-800 text-slate-400'
                 }`}
               >
                 <input
@@ -331,7 +331,7 @@ const CustomForm = () => {
                 name="entry.212220903.other_option_response"
                 placeholder="Please specify"
                 required
-                className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-white"
+                className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-white"
               />
             )}
           </AnimatePresence>
@@ -342,7 +342,7 @@ const CustomForm = () => {
           required
           rows={4}
           placeholder="How can we help you?"
-          className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-white"
+          className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-white"
         />
 
         <motion.button
@@ -350,7 +350,7 @@ const CustomForm = () => {
           disabled={loading}
           whileHover={{ scale: loading ? 1 : 1.01 }}
           whileTap={{ scale: loading ? 1 : 0.98 }}
-          className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed theme-fixed"
         >
           {loading ? (
             <><Loader2 size={18} className="animate-spin" />Sending...</>
@@ -405,7 +405,7 @@ export const Contact = () => {
   const [showMap, setShowMap] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24">
+    <div className="min-h-screen bg-page pt-24">
 
       {/* Hero */}
       <section className="py-16 text-center max-w-3xl mx-auto px-4">

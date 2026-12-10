@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/hooks/useTheme';
 
 const LOGO_URL = "/assets/logo.png";
 
@@ -18,6 +19,7 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,7 +76,7 @@ export const Navbar = () => {
               <motion.img 
                 src={LOGO_URL} 
                 alt="BikerTechie Logo" 
-                className="h-10 w-auto relative z-10 drop-shadow-[0_0_10px_rgba(124,58,237,0.3)]"
+                className="logo-mark h-10 w-auto relative z-10 drop-shadow-[0_0_10px_rgba(124,58,237,0.3)]"
                 whileHover={{ 
                   scale: 1.1,
                   filter: "drop-shadow(0 0 20px rgba(124, 58, 237, 0.6))"
@@ -121,8 +123,29 @@ export const Navbar = () => {
               ))}
             </div>
 
-            {/* Empty space where Get Started was */}
-            <div className="hidden md:block w-10" />
+            <div className="flex items-center gap-1">
+            {/* Theme toggle */}
+            <motion.button
+              onClick={toggleTheme}
+              className="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={theme === 'light' ? 'Dark theme' : 'Light theme'}
+              data-testid="theme-toggle"
+              whileTap={{ scale: 0.9 }}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  className="block"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
 
             {/* Mobile Menu Button */}
             <motion.button
@@ -155,6 +178,7 @@ export const Navbar = () => {
                 )}
               </AnimatePresence>
             </motion.button>
+            </div>
           </div>
         </div>
       </motion.nav>

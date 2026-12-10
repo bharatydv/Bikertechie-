@@ -74,7 +74,7 @@ export const AIAssistantWidget = () => {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="w-14 h-14 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white flex items-center justify-center shadow-xl shadow-violet-500/20 border border-white/10"
+        className="w-14 h-14 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white flex items-center justify-center shadow-xl shadow-violet-500/20 border border-white/10 theme-fixed"
         aria-label="Open AI Assistant"
       >
         {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
@@ -186,7 +186,7 @@ export const AIAssistantWidget = () => {
               />
               <button
                 type="submit"
-                className="p-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white transition-all flex items-center justify-center flex-shrink-0"
+                className="p-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white theme-fixed transition-all flex items-center justify-center flex-shrink-0"
               >
                 <Send size={14} />
               </button>

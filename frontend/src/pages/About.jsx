@@ -89,7 +89,7 @@ export const About = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24" data-testid="about-page">
+    <div className="min-h-screen bg-page pt-24" data-testid="about-page">
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden" data-testid="about-hero">
         <div className="absolute inset-0">
@@ -171,7 +171,7 @@ export const About = () => {
                 <img 
                   src={GCP_BADGE} 
                   alt="Google Cloud Partner" 
-                  className="h-14 w-auto rounded-lg bg-white p-2"
+                  className="h-14 w-auto rounded-lg bg-white p-2 theme-fixed"
                 />
                 <div>
                   <div className="text-white font-medium">Certified Partner</div>
@@ -243,7 +243,7 @@ export const About = () => {
                 <div className="relative flex flex-col sm:flex-row gap-6">
                   {/* Avatar with initials */}
                   <motion.div 
-                    className="w-24 h-24 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center flex-shrink-0"
+                    className="w-24 h-24 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center flex-shrink-0 theme-fixed text-white"
                     whileHover={{ scale: 1.05, rotate: 3 }}
                   >
                     <span className="text-3xl font-bold text-white">
@@ -540,7 +540,7 @@ export const About = () => {
           <motion.a
             href="/contact"
             onClick={(e) => handleNavClick(e, '/contact')}
-            className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] transition-all"
+            className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] transition-all theme-fixed"
             data-testid="about-cta-contact"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -563,7 +563,7 @@ export const About = () => {
           <motion.a
             href="/training"
             onClick={(e) => handleNavClick(e, '/training')}
-            className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-medium hover:shadow-[0_0_30px_rgba(80,250,255,0.5)] transition-all"
+            className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-medium hover:shadow-[0_0_30px_rgba(80,250,255,0.5)] transition-all theme-fixed"
             data-testid="about-cta-training"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}

@@ -113,7 +113,7 @@ export const ClientPortal = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 text-white" data-testid="client-portal-page">
+    <div className="min-h-screen bg-page pt-24 text-white" data-testid="client-portal-page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {!isLoggedIn ? (
@@ -143,7 +143,7 @@ export const ClientPortal = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="client@bikertechie.com"
                   required
-                  className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-xs outline-none focus:border-violet-500/50"
+                  className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-xs outline-none focus:border-violet-500/50"
                 />
               </div>
 
@@ -155,13 +155,13 @@ export const ClientPortal = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
                   required
-                  className="w-full bg-[#030712] border border-slate-800 rounded-xl px-4 py-3 text-xs outline-none focus:border-violet-500/50"
+                  className="w-full bg-page border border-slate-800 rounded-xl px-4 py-3 text-xs outline-none focus:border-violet-500/50"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 font-bold py-3.5 rounded-xl text-xs shadow-lg shadow-violet-500/15"
+                className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 font-bold py-3.5 rounded-xl text-xs shadow-lg shadow-violet-500/15 theme-fixed text-white"
               >
                 Log In
               </button>
@@ -216,7 +216,7 @@ export const ClientPortal = () => {
                     {/* Progress Bar */}
                     <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-gradient-to-r from-violet-600 to-cyan-500 transition-all duration-1000"
+                        className="h-full bg-gradient-to-r from-violet-600 to-cyan-500 transition-all duration-1000 theme-fixed text-white"
                         style={{ width: `${portalData.progress_percentage}%` }}
                       />
                     </div>
@@ -315,7 +315,7 @@ export const ClientPortal = () => {
                           onChange={(e) => setTicketSubject(e.target.value)}
                           placeholder="Brief issue description..."
                           required
-                          className="w-full bg-[#030712] border border-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:border-violet-500/50"
+                          className="w-full bg-page border border-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:border-violet-500/50"
                         />
                       </div>
 
@@ -324,7 +324,7 @@ export const ClientPortal = () => {
                         <select
                           value={ticketCategory}
                           onChange={(e) => setTicketCategory(e.target.value)}
-                          className="w-full bg-[#030712] border border-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:border-violet-500/50 text-slate-300"
+                          className="w-full bg-page border border-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:border-violet-500/50 text-slate-300"
                         >
                           <option value="DevOps">DevOps & Cloud</option>
                           <option value="Database">Database</option>

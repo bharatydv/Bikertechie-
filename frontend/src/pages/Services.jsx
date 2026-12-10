@@ -103,7 +103,7 @@ export const Services = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24" data-testid="services-page">
+    <div className="min-h-screen bg-page pt-24" data-testid="services-page">
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden" data-testid="services-hero">
         <div className="absolute inset-0">
@@ -194,7 +194,7 @@ export const Services = () => {
                 href="/contact"
                 onClick={(e) => handleNavClick(e, '/contact')}
                 data-testid="ai-cta"
-                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium transition-all"
+                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-medium transition-all theme-fixed"
                 whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(124, 58, 237, 0.5)' }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -297,7 +297,7 @@ export const Services = () => {
                 href="/contact"
                 onClick={(e) => handleNavClick(e, '/contact')}
                 data-testid="web-cta"
-                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-medium transition-all"
+                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-medium transition-all theme-fixed"
                 whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(6, 182, 212, 0.5)' }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -348,7 +348,7 @@ We create cloud-native and hybrid solutions, then optimize and maintain them for
                 href="/contact"
                 onClick={(e) => handleNavClick(e, '/contact')}
                 data-testid="cloud-cta"
-                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white font-medium transition-all"
+                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white font-medium transition-all theme-fixed"
                 whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(59, 130, 246, 0.5)' }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -447,7 +447,7 @@ We create cloud-native and hybrid solutions, then optimize and maintain them for
               href="/contact"
               onClick={(e) => handleNavClick(e, '/contact')}
               data-testid="marketing-cta"
-              className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-medium transition-all"
+              className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-medium transition-all theme-fixed"
               whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(20, 184, 166, 0.5)' }}
               whileTap={{ scale: 0.98 }}
             >
@@ -496,7 +496,7 @@ We create cloud-native and hybrid solutions, then optimize and maintain them for
           href="/contact"
           onClick={(e) => handleNavClick && handleNavClick(e, '/contact')}
           data-testid="seo-cta"
-          className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-green-600 to-teal-600 text-white font-medium transition-all"
+          className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-green-600 to-teal-600 text-white font-medium transition-all theme-fixed"
           whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(34, 197, 94, 0.5)' }}
           whileTap={{ scale: 0.98 }}
         >

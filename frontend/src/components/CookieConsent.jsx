@@ -92,7 +92,7 @@ export const CookieConsent = () => {
                 <div className="flex flex-wrap gap-2 mt-4">
                   <button
                     onClick={accept}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold shadow-lg shadow-violet-500/20"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-bold shadow-lg shadow-violet-500/20 theme-fixed text-white"
                   >
                     Accept
                   </button>

@@ -9,7 +9,7 @@ import {
 import { useSEO } from '@/hooks/useSEO';
 import { Card, Favicon, SubTabs, downloadFile } from '@/components/audit/ui';
 import {
-  KeywordsTab, LinksTab, OverviewTab, PerformanceTab, SecurityTab, SeoTab, TechTab,
+  KeywordsTab, LinksTab, LocalTab, OverviewTab, PerformanceTab, SecurityTab, SeoTab, TechTab,
 } from '@/components/audit/ReportTabs';
 import { CompareTab } from '@/components/audit/CompareTab';
 import { AiSearchTab, PageSpeedPanel, SearchTab } from '@/components/audit/SearchAeoTabs';
@@ -22,7 +22,7 @@ const API = `${BACKEND_URL}/api`;
 const EXAMPLES = ['wordpress.org', 'github.com', 'stripe.com', 'shopify.com'];
 
 const FEATURES = [
-  { icon: Search, title: 'SEO audit', text: 'Title, meta description, headings, canonical, sitemap, structured data and 15+ on-page checks.' },
+  { icon: Search, title: 'SEO audit', text: '70+ checks across several pages: indexing, duplicate titles, thin content, canonicals, internal links, schema and local signals, each with a fix.' },
   { icon: MessageSquareQuote, title: 'AEO: answer-ready content', text: 'Question headings, short direct answers, lists, tables and FAQ markup that AI tools can quote.' },
   { icon: Bot, title: 'GEO: ChatGPT & co.', text: 'Can ChatGPT, Perplexity, Claude and Copilot reach and trust the site, and do they cite it?' },
   { icon: Sparkles, title: 'AIO: Google AI Overviews', text: 'Eligibility for Google\'s AI Overviews, page-one rankings, and whether Google\'s AI cites the site.' },
@@ -37,9 +37,11 @@ const LOADING_STEPS = [
   'Resolving domain',
   'Reading the SSL certificate',
   'Downloading the page',
+  'Crawling key pages',
   'Running SEO checks',
   'Checking AI crawler access (GEO)',
   'Scoring answer-ready content (AEO)',
+  'Checking local search signals',
   'Fingerprinting technology',
   'Fetching Google rankings',
   'Finding competitors',
@@ -55,6 +57,7 @@ const TABS = [
   { key: 'competitors', label: 'Competitors', icon: Swords, needs: 'competitors' },
   { key: 'seo', label: 'SEO', icon: Search },
   { key: 'ai', label: 'AI Search', icon: Sparkles },
+  { key: 'local', label: 'Local', icon: MapPin, needs: 'local' },
   { key: 'performance', label: 'Performance', icon: Gauge },
   { key: 'security', label: 'Security', icon: ShieldCheck },
   { key: 'tech', label: 'Tech stack', icon: Cpu },
@@ -154,7 +157,7 @@ const SearchForm = ({ initialDomain = '', initialVs = '', initialLoc, locations 
           type="submit"
           disabled={loading || !domain.trim()}
           data-testid="audit-submit"
-          className={`bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 disabled:opacity-50 text-white font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-all ${
+          className={`bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 disabled:opacity-50 text-white theme-fixed font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-all ${
             hero ? 'rounded-xl md:rounded-full px-8 py-3.5 text-base' : 'rounded-lg px-5 py-2 text-sm'
           }`}
         >
@@ -301,7 +304,9 @@ export const Auditor = () => {
   const blocked = Boolean(primary?.blocked);
   const psiOk = primary?.pagespeed?.status === 'ok';
   const blockedTabs = { overview: true, competitors: true, seo: hasSearch, ai: true, performance: psiOk };
-  const baseTabs = TABS.filter((t) => (t.needs !== 'competitors' || hasCompetitors) && (!blocked || blockedTabs[t.key]));
+  const hasLocal = Boolean(primary?.categories?.local);
+  const baseTabs = TABS.filter((t) => (t.needs !== 'competitors' || hasCompetitors) && (t.needs !== 'local' || hasLocal)
+    && (!blocked || blockedTabs[t.key]));
   const tabs = competitor
     ? [...baseTabs.slice(0, 1), { key: 'compare', label: `vs ${competitor.domain}`, icon: Swords }, ...baseTabs.slice(1)]
     : baseTabs;
@@ -324,7 +329,7 @@ export const Auditor = () => {
     downloadFile(`${primary.domain}-audit.json`, JSON.stringify(data, null, 2), 'application/json');
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 pb-20 text-white relative overflow-hidden" data-testid="auditor-page">
+    <div className="min-h-screen bg-page pt-24 pb-20 text-white relative overflow-hidden" data-testid="auditor-page">
       <div className="absolute inset-0 bg-grid pointer-events-none" />
       <div className="bg-orb-violet -top-40 -left-40" />
       <div className="bg-orb-cyan top-20 -right-40" />
@@ -528,6 +533,7 @@ export const Auditor = () => {
                   )}
                   {tab === 'ai' && blocked && <BlockedAiTab report={primary} />}
                   {tab === 'ai' && !blocked && <AiSearchTab report={primary} view={subs.ai} onView={(k) => go(`ai:${k}`)} />}
+                  {tab === 'local' && hasLocal && <LocalTab report={primary} />}
                   {tab === 'security' && !blocked && <SecurityTab report={primary} />}
                   {tab === 'performance' && (blocked ? <PageSpeedPanel psi={primary.pagespeed} /> : <PerformanceTab report={primary} />)}
                   {tab === 'tech' && !blocked && <TechTab report={primary} />}
@@ -544,7 +550,7 @@ export const Auditor = () => {
                   </div>
                   <button
                     onClick={() => navigate('/contact')}
-                    className="bg-gradient-to-r from-violet-600 to-blue-600 font-semibold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 shrink-0 shadow-lg shadow-violet-500/20"
+                    className="bg-gradient-to-r from-violet-600 to-blue-600 font-semibold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 shrink-0 shadow-lg shadow-violet-500/20 theme-fixed text-white"
                   >
                     Get a free consultation <ArrowRight size={16} />
                   </button>

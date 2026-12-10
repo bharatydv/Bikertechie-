@@ -16,13 +16,14 @@ export const SERIES = { a: '#338ced', b: '#e76624' };
 
 export const scoreStatus = (score) => (score >= 80 ? 'pass' : score >= 55 ? 'warning' : 'fail');
 
-export const CATEGORY_ORDER = ['seo', 'aeo', 'geo', 'aio', 'performance', 'security'];
+export const CATEGORY_ORDER = ['seo', 'aeo', 'geo', 'aio', 'local', 'performance', 'security'];
 
 export const CATEGORY_LABELS = {
   seo: 'SEO',
   aeo: 'AEO',
   geo: 'GEO',
   aio: 'AIO',
+  local: 'Local',
   security: 'Security',
   performance: 'Performance',
 };
@@ -32,6 +33,7 @@ export const CATEGORY_INFO = {
   aeo: 'Answer-ready content',
   geo: 'ChatGPT, Perplexity & Claude',
   aio: 'Google AI Overviews',
+  local: 'Google Maps & local search',
   security: 'HTTPS, SSL & headers',
   performance: 'Speed & page weight',
 };
@@ -42,6 +44,7 @@ export const CATEGORY_TAB = {
   aeo: 'ai:aeo',
   geo: 'ai:geo',
   aio: 'ai:aio',
+  local: 'local',
   security: 'security',
   performance: 'performance',
 };
@@ -105,7 +108,7 @@ export const ScoreRing = ({ score, grade, size = 148, label = 'Overall score' })
   return (
     <div className="relative inline-flex flex-col items-center" role="img" aria-label={`${label}: ${score} out of 100, grade ${grade}`}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" className="stroke-white/[0.07]" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -158,10 +161,19 @@ export const StatTile = ({ icon: Icon, label, value, unit, hint, status }) => (
   </Card>
 );
 
-/** List of audit checks with icon + label + explanation. */
-export const CheckList = ({ checks }) => (
+/** List of audit checks with icon + label + explanation. Checks from the
+ *  multi-page crawl also carry the area they belong to and how to fix them. */
+export const CheckList = ({ checks }) => {
+  // The multi-page audit runs 70+ checks in a category: show what needs work
+  // first and fold the passes away until asked for.
+  const [showPassed, setShowPassed] = useState(false);
+  const passed = checks.filter((c) => c.status === 'pass').length;
+  const fold = checks.length > 12 && passed > 0 && passed < checks.length && !showPassed;
+  const shown = fold ? checks.filter((c) => c.status !== 'pass') : checks;
+  return (
+  <>
   <ul className="divide-y divide-white/[0.05]">
-    {checks.map((c) => (
+    {shown.map((c) => (
       <li key={c.id} className="flex gap-3 px-5 py-3.5">
         <div className="pt-0.5">
           <StatusBadge status={c.status} compact />
@@ -169,9 +181,16 @@ export const CheckList = ({ checks }) => (
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <span className="text-sm font-medium text-slate-100">{c.name}</span>
-            <span className="text-[11px] uppercase tracking-wider text-slate-500">{STATUS[c.status]?.label}</span>
+            <span className="text-[11px] uppercase tracking-wider text-slate-500">
+              {c.group ? `${c.group} · ` : ''}{STATUS[c.status]?.label}
+            </span>
           </div>
           <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{c.message}</p>
+          {c.fix && c.status !== 'pass' && (
+            <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              <span className="font-semibold text-violet-300">How to fix: </span>{c.fix}
+            </p>
+          )}
           {typeof c.value === 'string' && c.value.length > 0 && c.id !== 'title' && c.id !== 'meta_description' && (
             <code className="mt-1.5 block text-[11px] text-slate-500 truncate">{c.value}</code>
           )}
@@ -179,7 +198,25 @@ export const CheckList = ({ checks }) => (
       </li>
     ))}
   </ul>
-);
+  {fold && (
+    <button
+      onClick={() => setShowPassed(true)}
+      className="w-full px-5 py-3 text-xs font-medium text-violet-300 hover:text-violet-200 border-t border-white/[0.05] text-left"
+    >
+      Show {passed} passed check{passed === 1 ? '' : 's'}
+    </button>
+  )}
+  </>
+  );
+};
+
+/** Subtitle suffix for categories scored by the multi-page crawl. */
+export const crawlNote = (report, category) => {
+  const c = report.crawl;
+  if (!c?.ok) return '';
+  const unmeasured = c.not_measured?.[category];
+  return ` · across ${c.pages_crawled} page${c.pages_crawled === 1 ? '' : 's'}${unmeasured ? ` · ${unmeasured} not measured` : ''}`;
+};
 
 export const BoolMark = ({ value, label }) =>
   value ? (

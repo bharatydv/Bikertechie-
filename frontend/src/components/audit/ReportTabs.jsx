@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import {
   BoolMark, CATEGORY_INFO, CATEGORY_LABELS, CATEGORY_ORDER, CATEGORY_TAB, Card, CardHeader, CheckList, EmptyNote, Meter, STATUS, ScoreRing,
-  SERIES, StatTile, StatusBadge, downloadFile, scoreStatus, toCsv,
+  SERIES, StatTile, StatusBadge, crawlNote, downloadFile, scoreStatus, toCsv,
 } from './ui';
 import { PageSpeedPanel, SourceNotice } from './SearchAeoTabs';
 
@@ -38,8 +38,13 @@ export const OverviewTab = ({ report, onTab, onFix }) => {
         <Card className="p-6 flex flex-col items-center justify-center min-w-[240px]">
           <ScoreRing score={report.overall_score} grade={report.overall_grade} />
           <p className="text-xs text-slate-400 mt-4 text-center max-w-[200px]">
-            Combined SEO, AI search (AEO, GEO, AIO), performance and security score.
+            Combined SEO, AI search (AEO, GEO, AIO), {categories.local ? 'local, ' : ''}performance and security score.
           </p>
+          {report.crawl?.ok && (
+            <p className="text-[11px] text-slate-500 mt-2 text-center max-w-[200px]">
+              {checks.filter((c) => c.status !== 'info').length} checks across {report.crawl.pages_crawled} page{report.crawl.pages_crawled === 1 ? '' : 's'}
+            </p>
+          )}
         </Card>
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {CATEGORY_ORDER.filter((key) => categories[key]).map((key) => [key, categories[key]]).map(([key, cat]) => (
@@ -231,7 +236,7 @@ export const SeoTab = ({ report }) => {
       <div className="lg:col-span-3 space-y-6">
         <Card>
           <CardHeader title="Search result preview" subtitle="Roughly how this page's title and description appear in search results." />
-          <div className="mx-5 mb-5 rounded-xl bg-white p-5">
+          <div className="mx-5 mb-5 rounded-xl bg-white p-5 theme-fixed">
             <div className="flex items-center gap-2 mb-1">
               {report.favicon && (
                 <img src={report.favicon} alt="" className="w-5 h-5 rounded-full bg-slate-100" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
@@ -246,7 +251,7 @@ export const SeoTab = ({ report }) => {
         </Card>
 
         <Card>
-          <CardHeader title="SEO checks" subtitle={`${report.categories.seo.passed} of ${checks.filter((c) => c.status !== 'info').length} passed`} />
+          <CardHeader title="SEO checks" subtitle={`${report.categories.seo.passed} of ${checks.filter((c) => c.status !== 'info').length} passed${crawlNote(report, 'seo')}`} />
           <CheckList checks={checks} />
         </Card>
       </div>
@@ -296,6 +301,24 @@ export const SeoTab = ({ report }) => {
 /* ------------------------------------------------------------------ */
 /* Keywords                                                            */
 /* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Local search (only for sites that look like a local business)        */
+/* ------------------------------------------------------------------ */
+
+export const LocalTab = ({ report }) => {
+  const cat = report.categories.local;
+  const checks = sortChecks(report.checks.filter((c) => c.category === 'local'));
+  return (
+    <Card>
+      <CardHeader
+        title="Local search checks"
+        subtitle={`${cat.passed} passed · ${cat.warnings} warnings · ${cat.failed} failed${crawlNote(report, 'local')}`}
+      />
+      <CheckList checks={checks} />
+    </Card>
+  );
+};
 
 export const KeywordsTab = ({ report }) => {
   const [filter, setFilter] = useState('');

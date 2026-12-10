@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import {
   BoolMark, CATEGORY_INFO, CATEGORY_LABELS, Card, CardHeader, CheckList, EmptyNote, Meter, SERIES, STATUS, StatTile, StatusBadge,
-  downloadFile, scoreStatus, toCsv,
+  crawlNote, downloadFile, scoreStatus, toCsv,
 } from './ui';
 import { AiPromptsPanel } from './AiPromptsPanel';
 
@@ -483,7 +483,7 @@ const AiCategoryView = ({ report, view }) => {
         <Card className="lg:col-span-3 self-start">
           <CardHeader
             title={`${AI_VIEWS[view].title} checks`}
-            subtitle={cat ? `${cat.passed} passed · ${cat.warnings} warnings · ${cat.failed} failed` : undefined}
+            subtitle={cat ? `${cat.passed} passed · ${cat.warnings} warnings · ${cat.failed} failed${crawlNote(report, view)}` : undefined}
           />
           {checks.length ? <CheckList checks={checks} /> : <EmptyNote>No checks in this group.</EmptyNote>}
         </Card>

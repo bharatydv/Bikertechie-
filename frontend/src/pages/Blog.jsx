@@ -103,7 +103,7 @@ export const Blog = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-24 text-white" data-testid="blog-page">
+    <div className="min-h-screen bg-page pt-24 text-white" data-testid="blog-page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {/* Title */}
@@ -128,7 +128,7 @@ export const Blog = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search engineering logs..."
-              className="w-full bg-[#030712] border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs outline-none focus:border-violet-500/50"
+              className="w-full bg-page border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs outline-none focus:border-violet-500/50"
             />
           </div>
 
@@ -222,11 +222,11 @@ export const Blog = () => {
                     onChange={(e) => setSubEmail(e.target.value)}
                     placeholder="you@email.com"
                     required
-                    className="w-full bg-[#030712] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-violet-500/50"
+                    className="w-full bg-page border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-violet-500/50"
                   />
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 font-bold py-2.5 rounded-xl text-xs shadow-lg shadow-violet-500/15"
+                    className="w-full bg-gradient-to-r from-violet-600 to-cyan-600 font-bold py-2.5 rounded-xl text-xs shadow-lg shadow-violet-500/15 theme-fixed text-white"
                   >
                     Subscribe
                   </button>

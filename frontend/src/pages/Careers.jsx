@@ -51,7 +51,7 @@ export const Careers = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#030712] pt-20">
+    <div className="min-h-screen bg-page pt-20">
 
       {/* HERO */}
       <section className="py-14 relative overflow-hidden">
@@ -152,7 +152,7 @@ export const Careers = () => {
                   <div className="flex items-center">
                     <a
                       href="mailto:hr@bikertechie.com?subject=Job Application"
-                      className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white text-sm"
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white text-sm theme-fixed"
                     >
                       Apply
                       <ArrowRight size={14} />
@@ -179,7 +179,7 @@ export const Careers = () => {
 
         <a
           href="mailto:hr@bikertechie.com?subject=General Application"
-          className="px-6 py-3 bg-white text-black rounded-full font-semibold text-sm"
+          className="px-6 py-3 bg-white text-slate-900 rounded-full font-semibold text-sm"
         >
           Send Resume
         </a>
